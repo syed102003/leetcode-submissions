@@ -1,5 +1,5 @@
 {
-  "last_synced_timestamp": 1794968696,
+  "last_synced_timestamp": 1798783342,
   "problems": {
     "0001-two-sum": {
       "difficulty": "Easy",
@@ -20,6 +20,18 @@
             "runtime_percentile": "99.37%",
             "submitted_date": "2026-11-18",
             "timestamp": 1794968696
+          },
+          {
+            "file": "submissions/java/submission-1988819538.java",
+            "id": "1988819538",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "47.2 MB",
+            "memory_percentile": "5.37%",
+            "runtime": "45 ms",
+            "runtime_percentile": "30.48%",
+            "submitted_date": "2026-04-26",
+            "timestamp": 1777224528
           }
         ]
       },
@@ -191,6 +203,18 @@
             "runtime_percentile": "100.00%",
             "submitted_date": "2026-08-22",
             "timestamp": 1787380597
+          },
+          {
+            "file": "submissions/java/submission-2115785870.java",
+            "id": "2115785870",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "45 MB",
+            "memory_percentile": "12.55%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-22",
+            "timestamp": 1787379640
           }
         ]
       },
@@ -248,6 +272,18 @@
             "runtime_percentile": "99.81%",
             "submitted_date": "2026-11-10",
             "timestamp": 1794312251
+          },
+          {
+            "file": "submissions/java/submission-2114773238.java",
+            "id": "2114773238",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "48.9 MB",
+            "memory_percentile": "7.96%",
+            "runtime": "1 ms",
+            "runtime_percentile": "99.81%",
+            "submitted_date": "2026-08-21",
+            "timestamp": 1787295933
           }
         ]
       },
@@ -279,6 +315,18 @@
             "runtime_percentile": "100.00%",
             "submitted_date": "2026-11-09",
             "timestamp": 1794205786
+          },
+          {
+            "file": "submissions/java/submission-2114744823.java",
+            "id": "2114744823",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "77 MB",
+            "memory_percentile": "17.90%",
+            "runtime": "1 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-21",
+            "timestamp": 1787294149
           }
         ]
       },
@@ -536,6 +584,66 @@
             "runtime_percentile": "95.59%",
             "submitted_date": "2026-11-10",
             "timestamp": 1794309032
+          },
+          {
+            "file": "submissions/java/submission-2193114256.java",
+            "id": "2193114256",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "62.9 MB",
+            "memory_percentile": "23.41%",
+            "runtime": "2 ms",
+            "runtime_percentile": "95.59%",
+            "submitted_date": "2026-11-10",
+            "timestamp": 1794308830
+          },
+          {
+            "file": "submissions/java/submission-2193113849.java",
+            "id": "2193113849",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "62.5 MB",
+            "memory_percentile": "57.78%",
+            "runtime": "2 ms",
+            "runtime_percentile": "95.59%",
+            "submitted_date": "2026-11-10",
+            "timestamp": 1794308783
+          },
+          {
+            "file": "submissions/java/submission-2192323952.java",
+            "id": "2192323952",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "54.5 MB",
+            "memory_percentile": "95.33%",
+            "runtime": "15 ms",
+            "runtime_percentile": "31.53%",
+            "submitted_date": "2026-11-09",
+            "timestamp": 1794208648
+          },
+          {
+            "file": "submissions/java/submission-2192283461.java",
+            "id": "2192283461",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "54.7 MB",
+            "memory_percentile": "89.16%",
+            "runtime": "15 ms",
+            "runtime_percentile": "31.53%",
+            "submitted_date": "2026-11-09",
+            "timestamp": 1794203988
+          },
+          {
+            "file": "submissions/java/submission-2192258227.java",
+            "id": "2192258227",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "62.8 MB",
+            "memory_percentile": "23.41%",
+            "runtime": "7 ms",
+            "runtime_percentile": "43.63%",
+            "submitted_date": "2026-11-09",
+            "timestamp": 1794200748
           }
         ]
       },
@@ -624,6 +732,30 @@
             "runtime_percentile": "27.01%",
             "submitted_date": "2026-08-27",
             "timestamp": 1787810251
+          },
+          {
+            "file": "submissions/java/submission-2118043121.java",
+            "id": "2118043121",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "81.3 MB",
+            "memory_percentile": "85.06%",
+            "runtime": "25 ms",
+            "runtime_percentile": "21.49%",
+            "submitted_date": "2026-08-24",
+            "timestamp": 1787549417
+          },
+          {
+            "file": "submissions/java/submission-2118032730.java",
+            "id": "2118032730",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "108.2 MB",
+            "memory_percentile": "23.12%",
+            "runtime": "17 ms",
+            "runtime_percentile": "80.78%",
+            "submitted_date": "2026-08-24",
+            "timestamp": 1787548703
           }
         ]
       },
@@ -653,6 +785,18 @@
             "runtime_percentile": "76.12%",
             "submitted_date": "2026-11-10",
             "timestamp": 1794310221
+          },
+          {
+            "file": "submissions/java/submission-2193125238.java",
+            "id": "2193125238",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "52.4 MB",
+            "memory_percentile": "21.82%",
+            "runtime": "3 ms",
+            "runtime_percentile": "76.12%",
+            "submitted_date": "2026-11-10",
+            "timestamp": 1794310171
           }
         ]
       },
@@ -692,6 +836,35 @@
         "Hash Table",
         "String",
         "Sorting"
+      ]
+    },
+    "0258-add-digits": {
+      "difficulty": "Easy",
+      "folder": "0258-add-digits",
+      "number": "258",
+      "padded_number": "0258",
+      "slug": "add-digits",
+      "submissions": {
+        "java": [
+          {
+            "file": "submissions/java/submission-2229247690.java",
+            "id": "2229247690",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "42.2 MB",
+            "memory_percentile": "45.38%",
+            "runtime": "1 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2027-01-01",
+            "timestamp": 1798783342
+          }
+        ]
+      },
+      "title": "Add Digits",
+      "topics": [
+        "Math",
+        "Simulation",
+        "Number Theory"
       ]
     },
     "0268-missing-number": {
@@ -745,6 +918,18 @@
             "runtime_percentile": "100.00%",
             "submitted_date": "2026-08-27",
             "timestamp": 1787823814
+          },
+          {
+            "file": "submissions/java/submission-2116420391.java",
+            "id": "2116420391",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "47.8 MB",
+            "memory_percentile": "35.15%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-22",
+            "timestamp": 1787418881
           }
         ]
       },
@@ -1221,6 +1406,18 @@
             "runtime_percentile": "100.00%",
             "submitted_date": "2026-08-22",
             "timestamp": 1787382155
+          },
+          {
+            "file": "submissions/java/submission-2115828911.java",
+            "id": "2115828911",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "44.7 MB",
+            "memory_percentile": "8.51%",
+            "runtime": "1 ms",
+            "runtime_percentile": "99.88%",
+            "submitted_date": "2026-08-22",
+            "timestamp": 1787382041
           }
         ]
       },
@@ -1248,6 +1445,30 @@
             "runtime_percentile": "100.00%",
             "submitted_date": "2026-09-08",
             "timestamp": 1788849734
+          },
+          {
+            "file": "submissions/java/submission-2134765068.java",
+            "id": "2134765068",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "46.4 MB",
+            "memory_percentile": "10.15%",
+            "runtime": "1 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-09-08",
+            "timestamp": 1788849692
+          },
+          {
+            "file": "submissions/java/submission-2134763710.java",
+            "id": "2134763710",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "45.7 MB",
+            "memory_percentile": "10.15%",
+            "runtime": "1 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-09-08",
+            "timestamp": 1788849627
           }
         ]
       },
@@ -1286,6 +1507,6 @@
       ]
     }
   },
-  "updated_at": "2027-01-01T06:15:23Z",
+  "updated_at": "2027-01-01T06:16:55Z",
   "version": 2
 }
