@@ -2,10 +2,14 @@
 
 - **LeetCode:** [https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
 - **Difficulty:** Medium
+- **Total Accepted Submissions:** 1
 - **Topics:** Array, Two Pointers, Binary Search
+- **Latest Solution File(s):** [`solution.java`](./solution.java)
 
 ## Accepted Submissions
 
-| Language | File | Runtime | Memory | Submitted (UTC) | Submission ID |
+### Java (1)
+
+| Status | Submission ID | File | Runtime | Memory | Submitted (UTC) |
 |---|---|---|---|---|---|
-| Java | [`solution.java`](./solution.java) | 2 ms (98.91%) | 48.5 MB (5.53%) | 2026-09-04 | `2130319273` |
+| **Latest** | `2130319273` | [`submission-2130319273.java`](./submissions/java/submission-2130319273.java) | 2 ms (98.91%) | 48.5 MB (5.53%) | 2026-09-04 |

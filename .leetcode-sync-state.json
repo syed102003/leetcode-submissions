@@ -8,17 +8,20 @@
       "padded_number": "0001",
       "slug": "two-sum",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2198372109",
-          "lang": "java",
-          "memory": "46.6 MB",
-          "memory_percentile": "57.47%",
-          "runtime": "2 ms",
-          "runtime_percentile": "99.37%",
-          "submitted_date": "2026-11-18",
-          "timestamp": 1794968696
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2198372109.java",
+            "id": "2198372109",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "46.6 MB",
+            "memory_percentile": "57.47%",
+            "runtime": "2 ms",
+            "runtime_percentile": "99.37%",
+            "submitted_date": "2026-11-18",
+            "timestamp": 1794968696
+          }
+        ]
       },
       "title": "Two Sum",
       "topics": [
@@ -33,17 +36,20 @@
       "padded_number": "0011",
       "slug": "container-with-most-water",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2117034580",
-          "lang": "java",
-          "memory": "77.4 MB",
-          "memory_percentile": "5.01%",
-          "runtime": "4 ms",
-          "runtime_percentile": "95.83%",
-          "submitted_date": "2026-08-23",
-          "timestamp": 1787468009
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2117034580.java",
+            "id": "2117034580",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "77.4 MB",
+            "memory_percentile": "5.01%",
+            "runtime": "4 ms",
+            "runtime_percentile": "95.83%",
+            "submitted_date": "2026-08-23",
+            "timestamp": 1787468009
+          }
+        ]
       },
       "title": "Container With Most Water",
       "topics": [
@@ -59,17 +65,20 @@
       "padded_number": "0014",
       "slug": "longest-common-prefix",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2126861339",
-          "lang": "java",
-          "memory": "43.1 MB",
-          "memory_percentile": "9.16%",
-          "runtime": "1 ms",
-          "runtime_percentile": "62.02%",
-          "submitted_date": "2026-09-01",
-          "timestamp": 1788242128
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2126861339.java",
+            "id": "2126861339",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "43.1 MB",
+            "memory_percentile": "9.16%",
+            "runtime": "1 ms",
+            "runtime_percentile": "62.02%",
+            "submitted_date": "2026-09-01",
+            "timestamp": 1788242128
+          }
+        ]
       },
       "title": "Longest Common Prefix",
       "topics": [
@@ -85,17 +94,20 @@
       "padded_number": "0016",
       "slug": "3sum-closest",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2119322883",
-          "lang": "java",
-          "memory": "45.7 MB",
-          "memory_percentile": "5.84%",
-          "runtime": "17 ms",
-          "runtime_percentile": "85.58%",
-          "submitted_date": "2026-08-25",
-          "timestamp": 1787640721
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2119322883.java",
+            "id": "2119322883",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "45.7 MB",
+            "memory_percentile": "5.84%",
+            "runtime": "17 ms",
+            "runtime_percentile": "85.58%",
+            "submitted_date": "2026-08-25",
+            "timestamp": 1787640721
+          }
+        ]
       },
       "title": "3Sum Closest",
       "topics": [
@@ -111,17 +123,20 @@
       "padded_number": "0026",
       "slug": "remove-duplicates-from-sorted-array",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2113539436",
-          "lang": "java",
-          "memory": "46.7 MB",
-          "memory_percentile": "10.15%",
-          "runtime": "1 ms",
-          "runtime_percentile": "99.70%",
-          "submitted_date": "2026-08-20",
-          "timestamp": 1787205833
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2113539436.java",
+            "id": "2113539436",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "46.7 MB",
+            "memory_percentile": "10.15%",
+            "runtime": "1 ms",
+            "runtime_percentile": "99.70%",
+            "submitted_date": "2026-08-20",
+            "timestamp": 1787205833
+          }
+        ]
       },
       "title": "Remove Duplicates from Sorted Array",
       "topics": [
@@ -136,17 +151,20 @@
       "padded_number": "0027",
       "slug": "remove-element",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2113550847",
-          "lang": "java",
-          "memory": "43.5 MB",
-          "memory_percentile": "8.22%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-08-20",
-          "timestamp": 1787206415
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2113550847.java",
+            "id": "2113550847",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "43.5 MB",
+            "memory_percentile": "8.22%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-20",
+            "timestamp": 1787206415
+          }
+        ]
       },
       "title": "Remove Element",
       "topics": [
@@ -161,17 +179,20 @@
       "padded_number": "0035",
       "slug": "search-insert-position",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2115803344",
-          "lang": "java",
-          "memory": "44.8 MB",
-          "memory_percentile": "12.55%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-08-22",
-          "timestamp": 1787380597
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2115803344.java",
+            "id": "2115803344",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "44.8 MB",
+            "memory_percentile": "12.55%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-22",
+            "timestamp": 1787380597
+          }
+        ]
       },
       "title": "Search Insert Position",
       "topics": [
@@ -186,17 +207,20 @@
       "padded_number": "0036",
       "slug": "valid-sudoku",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2137705270",
-          "lang": "java",
-          "memory": "46.3 MB",
-          "memory_percentile": "22.88%",
-          "runtime": "3 ms",
-          "runtime_percentile": "55.31%",
-          "submitted_date": "2026-09-10",
-          "timestamp": 1789057560
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2137705270.java",
+            "id": "2137705270",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "46.3 MB",
+            "memory_percentile": "22.88%",
+            "runtime": "3 ms",
+            "runtime_percentile": "55.31%",
+            "submitted_date": "2026-09-10",
+            "timestamp": 1789057560
+          }
+        ]
       },
       "title": "Valid Sudoku",
       "topics": [
@@ -212,17 +236,20 @@
       "padded_number": "0042",
       "slug": "trapping-rain-water",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2193142034",
-          "lang": "java",
-          "memory": "48.5 MB",
-          "memory_percentile": "7.96%",
-          "runtime": "1 ms",
-          "runtime_percentile": "99.81%",
-          "submitted_date": "2026-11-10",
-          "timestamp": 1794312251
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2193142034.java",
+            "id": "2193142034",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "48.5 MB",
+            "memory_percentile": "7.96%",
+            "runtime": "1 ms",
+            "runtime_percentile": "99.81%",
+            "submitted_date": "2026-11-10",
+            "timestamp": 1794312251
+          }
+        ]
       },
       "title": "Trapping Rain Water",
       "topics": [
@@ -240,17 +267,20 @@
       "padded_number": "0053",
       "slug": "maximum-subarray",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2192298968",
-          "lang": "java",
-          "memory": "76.6 MB",
-          "memory_percentile": "77.65%",
-          "runtime": "1 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-11-09",
-          "timestamp": 1794205786
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2192298968.java",
+            "id": "2192298968",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "76.6 MB",
+            "memory_percentile": "77.65%",
+            "runtime": "1 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-11-09",
+            "timestamp": 1794205786
+          }
+        ]
       },
       "title": "Maximum Subarray",
       "topics": [
@@ -266,17 +296,20 @@
       "padded_number": "0066",
       "slug": "plus-one",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2116398546",
-          "lang": "java",
-          "memory": "43.4 MB",
-          "memory_percentile": "9.59%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-08-22",
-          "timestamp": 1787417836
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2116398546.java",
+            "id": "2116398546",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "43.4 MB",
+            "memory_percentile": "9.59%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-22",
+            "timestamp": 1787417836
+          }
+        ]
       },
       "title": "Plus One",
       "topics": [
@@ -291,17 +324,20 @@
       "padded_number": "0075",
       "slug": "sort-colors",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2197678866",
-          "lang": "java",
-          "memory": "42.8 MB",
-          "memory_percentile": "83.80%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-11-17",
-          "timestamp": 1794883118
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2197678866.java",
+            "id": "2197678866",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "42.8 MB",
+            "memory_percentile": "83.80%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-11-17",
+            "timestamp": 1794883118
+          }
+        ]
       },
       "title": "Sort Colors",
       "topics": [
@@ -319,17 +355,20 @@
       "padded_number": "0121",
       "slug": "best-time-to-buy-and-sell-stock",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2115121537",
-          "lang": "java",
-          "memory": "94.8 MB",
-          "memory_percentile": "6.60%",
-          "runtime": "1 ms",
-          "runtime_percentile": "99.94%",
-          "submitted_date": "2026-08-21",
-          "timestamp": 1787321223
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2115121537.java",
+            "id": "2115121537",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "94.8 MB",
+            "memory_percentile": "6.60%",
+            "runtime": "1 ms",
+            "runtime_percentile": "99.94%",
+            "submitted_date": "2026-08-21",
+            "timestamp": 1787321223
+          }
+        ]
       },
       "title": "Best Time to Buy and Sell Stock",
       "topics": [
@@ -344,17 +383,20 @@
       "padded_number": "0125",
       "slug": "valid-palindrome",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2129165611",
-          "lang": "java",
-          "memory": "45.2 MB",
-          "memory_percentile": "32.84%",
-          "runtime": "5 ms",
-          "runtime_percentile": "38.89%",
-          "submitted_date": "2026-09-03",
-          "timestamp": 1788410132
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2129165611.java",
+            "id": "2129165611",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "45.2 MB",
+            "memory_percentile": "32.84%",
+            "runtime": "5 ms",
+            "runtime_percentile": "38.89%",
+            "submitted_date": "2026-09-03",
+            "timestamp": 1788410132
+          }
+        ]
       },
       "title": "Valid Palindrome",
       "topics": [
@@ -369,17 +411,20 @@
       "padded_number": "0136",
       "slug": "single-number",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2122622681",
-          "lang": "java",
-          "memory": "47.1 MB",
-          "memory_percentile": "5.12%",
-          "runtime": "1 ms",
-          "runtime_percentile": "99.92%",
-          "submitted_date": "2026-08-28",
-          "timestamp": 1787899048
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2122622681.java",
+            "id": "2122622681",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "47.1 MB",
+            "memory_percentile": "5.12%",
+            "runtime": "1 ms",
+            "runtime_percentile": "99.92%",
+            "submitted_date": "2026-08-28",
+            "timestamp": 1787899048
+          }
+        ]
       },
       "title": "Single Number",
       "topics": [
@@ -394,17 +439,20 @@
       "padded_number": "0152",
       "slug": "maximum-product-subarray",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2194331120",
-          "lang": "java",
-          "memory": "46.4 MB",
-          "memory_percentile": "89.66%",
-          "runtime": "2 ms",
-          "runtime_percentile": "86.51%",
-          "submitted_date": "2026-11-12",
-          "timestamp": 1794458775
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2194331120.java",
+            "id": "2194331120",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "46.4 MB",
+            "memory_percentile": "89.66%",
+            "runtime": "2 ms",
+            "runtime_percentile": "86.51%",
+            "submitted_date": "2026-11-12",
+            "timestamp": 1794458775
+          }
+        ]
       },
       "title": "Maximum Product Subarray",
       "topics": [
@@ -419,17 +467,20 @@
       "padded_number": "0162",
       "slug": "find-peak-element",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2197978198",
-          "lang": "java",
-          "memory": "43.8 MB",
-          "memory_percentile": "20.15%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-11-17",
-          "timestamp": 1794917782
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2197978198.java",
+            "id": "2197978198",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "43.8 MB",
+            "memory_percentile": "20.15%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-11-17",
+            "timestamp": 1794917782
+          }
+        ]
       },
       "title": "Find Peak Element",
       "topics": [
@@ -444,17 +495,20 @@
       "padded_number": "0167",
       "slug": "two-sum-ii-input-array-is-sorted",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2130319273",
-          "lang": "java",
-          "memory": "48.5 MB",
-          "memory_percentile": "5.53%",
-          "runtime": "2 ms",
-          "runtime_percentile": "98.91%",
-          "submitted_date": "2026-09-04",
-          "timestamp": 1788499803
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2130319273.java",
+            "id": "2130319273",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "48.5 MB",
+            "memory_percentile": "5.53%",
+            "runtime": "2 ms",
+            "runtime_percentile": "98.91%",
+            "submitted_date": "2026-09-04",
+            "timestamp": 1788499803
+          }
+        ]
       },
       "title": "Two Sum II - Input Array Is Sorted",
       "topics": [
@@ -470,17 +524,20 @@
       "padded_number": "0169",
       "slug": "majority-element",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2193115893",
-          "lang": "java",
-          "memory": "62.8 MB",
-          "memory_percentile": "23.41%",
-          "runtime": "2 ms",
-          "runtime_percentile": "95.59%",
-          "submitted_date": "2026-11-10",
-          "timestamp": 1794309032
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2193115893.java",
+            "id": "2193115893",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "62.8 MB",
+            "memory_percentile": "23.41%",
+            "runtime": "2 ms",
+            "runtime_percentile": "95.59%",
+            "submitted_date": "2026-11-10",
+            "timestamp": 1794309032
+          }
+        ]
       },
       "title": "Majority Element",
       "topics": [
@@ -499,17 +556,20 @@
       "padded_number": "0190",
       "slug": "reverse-bits",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2133496304",
-          "lang": "java",
-          "memory": "42.5 MB",
-          "memory_percentile": "5.30%",
-          "runtime": "1 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-09-07",
-          "timestamp": 1788758002
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2133496304.java",
+            "id": "2133496304",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "42.5 MB",
+            "memory_percentile": "5.30%",
+            "runtime": "1 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-09-07",
+            "timestamp": 1788758002
+          }
+        ]
       },
       "title": "Reverse Bits",
       "topics": [
@@ -524,17 +584,20 @@
       "padded_number": "0191",
       "slug": "number-of-1-bits",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2131452936",
-          "lang": "java",
-          "memory": "41.7 MB",
-          "memory_percentile": "89.69%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-09-05",
-          "timestamp": 1788593578
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2131452936.java",
+            "id": "2131452936",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "41.7 MB",
+            "memory_percentile": "89.69%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-09-05",
+            "timestamp": 1788593578
+          }
+        ]
       },
       "title": "Number of 1 Bits",
       "topics": [
@@ -549,17 +612,20 @@
       "padded_number": "0217",
       "slug": "contains-duplicate",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2121548256",
-          "lang": "java",
-          "memory": "81.3 MB",
-          "memory_percentile": "85.45%",
-          "runtime": "24 ms",
-          "runtime_percentile": "27.01%",
-          "submitted_date": "2026-08-27",
-          "timestamp": 1787810251
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2121548256.java",
+            "id": "2121548256",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "81.3 MB",
+            "memory_percentile": "85.45%",
+            "runtime": "24 ms",
+            "runtime_percentile": "27.01%",
+            "submitted_date": "2026-08-27",
+            "timestamp": 1787810251
+          }
+        ]
       },
       "title": "Contains Duplicate",
       "topics": [
@@ -575,17 +641,20 @@
       "padded_number": "0229",
       "slug": "majority-element-ii",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2193125629",
-          "lang": "java",
-          "memory": "52.3 MB",
-          "memory_percentile": "28.65%",
-          "runtime": "3 ms",
-          "runtime_percentile": "76.12%",
-          "submitted_date": "2026-11-10",
-          "timestamp": 1794310221
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2193125629.java",
+            "id": "2193125629",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "52.3 MB",
+            "memory_percentile": "28.65%",
+            "runtime": "3 ms",
+            "runtime_percentile": "76.12%",
+            "submitted_date": "2026-11-10",
+            "timestamp": 1794310221
+          }
+        ]
       },
       "title": "Majority Element II",
       "topics": [
@@ -603,17 +672,20 @@
       "padded_number": "0242",
       "slug": "valid-anagram",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2121584605",
-          "lang": "java",
-          "memory": "44.3 MB",
-          "memory_percentile": "53.24%",
-          "runtime": "5 ms",
-          "runtime_percentile": "67.79%",
-          "submitted_date": "2026-08-27",
-          "timestamp": 1787812350
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2121584605.java",
+            "id": "2121584605",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "44.3 MB",
+            "memory_percentile": "53.24%",
+            "runtime": "5 ms",
+            "runtime_percentile": "67.79%",
+            "submitted_date": "2026-08-27",
+            "timestamp": 1787812350
+          }
+        ]
       },
       "title": "Valid Anagram",
       "topics": [
@@ -629,17 +701,20 @@
       "padded_number": "0268",
       "slug": "missing-number",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2118096507",
-          "lang": "java",
-          "memory": "48.3 MB",
-          "memory_percentile": "6.79%",
-          "runtime": "8 ms",
-          "runtime_percentile": "15.23%",
-          "submitted_date": "2026-08-24",
-          "timestamp": 1787552690
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2118096507.java",
+            "id": "2118096507",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "48.3 MB",
+            "memory_percentile": "6.79%",
+            "runtime": "8 ms",
+            "runtime_percentile": "15.23%",
+            "submitted_date": "2026-08-24",
+            "timestamp": 1787552690
+          }
+        ]
       },
       "title": "Missing Number",
       "topics": [
@@ -658,17 +733,20 @@
       "padded_number": "0344",
       "slug": "reverse-string",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2121748992",
-          "lang": "java",
-          "memory": "48.5 MB",
-          "memory_percentile": "8.61%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-08-27",
-          "timestamp": 1787823814
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2121748992.java",
+            "id": "2121748992",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "48.5 MB",
+            "memory_percentile": "8.61%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-27",
+            "timestamp": 1787823814
+          }
+        ]
       },
       "title": "Reverse String",
       "topics": [
@@ -683,17 +761,20 @@
       "padded_number": "0371",
       "slug": "sum-of-two-integers",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2117632387",
-          "lang": "java",
-          "memory": "42.3 MB",
-          "memory_percentile": "7.02%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-08-23",
-          "timestamp": 1787505793
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2117632387.java",
+            "id": "2117632387",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "42.3 MB",
+            "memory_percentile": "7.02%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-23",
+            "timestamp": 1787505793
+          }
+        ]
       },
       "title": "Sum of Two Integers",
       "topics": [
@@ -708,17 +789,20 @@
       "padded_number": "0387",
       "slug": "first-unique-character-in-a-string",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2136611002",
-          "lang": "java",
-          "memory": "47.1 MB",
-          "memory_percentile": "7.83%",
-          "runtime": "5 ms",
-          "runtime_percentile": "99.27%",
-          "submitted_date": "2026-09-09",
-          "timestamp": 1788972819
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2136611002.java",
+            "id": "2136611002",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "47.1 MB",
+            "memory_percentile": "7.83%",
+            "runtime": "5 ms",
+            "runtime_percentile": "99.27%",
+            "submitted_date": "2026-09-09",
+            "timestamp": 1788972819
+          }
+        ]
       },
       "title": "First Unique Character in a String",
       "topics": [
@@ -735,17 +819,20 @@
       "padded_number": "0509",
       "slug": "fibonacci-number",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2118802440",
-          "lang": "java",
-          "memory": "42.3 MB",
-          "memory_percentile": "7.23%",
-          "runtime": "9 ms",
-          "runtime_percentile": "37.49%",
-          "submitted_date": "2026-08-24",
-          "timestamp": 1787594090
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2118802440.java",
+            "id": "2118802440",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "42.3 MB",
+            "memory_percentile": "7.23%",
+            "runtime": "9 ms",
+            "runtime_percentile": "37.49%",
+            "submitted_date": "2026-08-24",
+            "timestamp": 1787594090
+          }
+        ]
       },
       "title": "Fibonacci Number",
       "topics": [
@@ -762,17 +849,20 @@
       "padded_number": "0704",
       "slug": "binary-search",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2129225989",
-          "lang": "java",
-          "memory": "48.3 MB",
-          "memory_percentile": "5.63%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-09-03",
-          "timestamp": 1788413771
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2129225989.java",
+            "id": "2129225989",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "48.3 MB",
+            "memory_percentile": "5.63%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-09-03",
+            "timestamp": 1788413771
+          }
+        ]
       },
       "title": "Binary Search",
       "topics": [
@@ -787,17 +877,20 @@
       "padded_number": "0709",
       "slug": "to-lower-case",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2116485770",
-          "lang": "java",
-          "memory": "42.8 MB",
-          "memory_percentile": "11.02%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-08-22",
-          "timestamp": 1787422017
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2116485770.java",
+            "id": "2116485770",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "42.8 MB",
+            "memory_percentile": "11.02%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-22",
+            "timestamp": 1787422017
+          }
+        ]
       },
       "title": "To Lower Case",
       "topics": [
@@ -811,17 +904,20 @@
       "padded_number": "0875",
       "slug": "koko-eating-bananas",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2129491654",
-          "lang": "java",
-          "memory": "48.2 MB",
-          "memory_percentile": "7.93%",
-          "runtime": "27 ms",
-          "runtime_percentile": "10.39%",
-          "submitted_date": "2026-09-03",
-          "timestamp": 1788430871
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2129491654.java",
+            "id": "2129491654",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "48.2 MB",
+            "memory_percentile": "7.93%",
+            "runtime": "27 ms",
+            "runtime_percentile": "10.39%",
+            "submitted_date": "2026-09-03",
+            "timestamp": 1788430871
+          }
+        ]
       },
       "title": "Koko Eating Bananas",
       "topics": [
@@ -836,17 +932,20 @@
       "padded_number": "0977",
       "slug": "squares-of-a-sorted-array",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2116992863",
-          "lang": "java",
-          "memory": "47.1 MB",
-          "memory_percentile": "30.05%",
-          "runtime": "438 ms",
-          "runtime_percentile": "5.17%",
-          "submitted_date": "2026-08-23",
-          "timestamp": 1787465526
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2116992863.java",
+            "id": "2116992863",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "47.1 MB",
+            "memory_percentile": "30.05%",
+            "runtime": "438 ms",
+            "runtime_percentile": "5.17%",
+            "submitted_date": "2026-08-23",
+            "timestamp": 1787465526
+          }
+        ]
       },
       "title": "Squares of a Sorted Array",
       "topics": [
@@ -862,17 +961,20 @@
       "padded_number": "1281",
       "slug": "subtract-the-product-and-sum-of-digits-of-an-integer",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2118265043",
-          "lang": "java",
-          "memory": "42.3 MB",
-          "memory_percentile": "11.00%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-08-24",
-          "timestamp": 1787564487
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2118265043.java",
+            "id": "2118265043",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "42.3 MB",
+            "memory_percentile": "11.00%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-24",
+            "timestamp": 1787564487
+          }
+        ]
       },
       "title": "Subtract the Product and Sum of Digits of an Integer",
       "topics": [
@@ -886,17 +988,20 @@
       "padded_number": "1491",
       "slug": "average-salary-excluding-the-minimum-and-maximum-salary",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2119338666",
-          "lang": "java",
-          "memory": "45.7 MB",
-          "memory_percentile": "9.47%",
-          "runtime": "3 ms",
-          "runtime_percentile": "18.99%",
-          "submitted_date": "2026-08-25",
-          "timestamp": 1787641604
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2119338666.java",
+            "id": "2119338666",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "45.7 MB",
+            "memory_percentile": "9.47%",
+            "runtime": "3 ms",
+            "runtime_percentile": "18.99%",
+            "submitted_date": "2026-08-25",
+            "timestamp": 1787641604
+          }
+        ]
       },
       "title": "Average Salary Excluding the Minimum and Maximum Salary",
       "topics": [
@@ -911,17 +1016,20 @@
       "padded_number": "1550",
       "slug": "three-consecutive-odds",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2117008369",
-          "lang": "java",
-          "memory": "43.7 MB",
-          "memory_percentile": "34.56%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-08-23",
-          "timestamp": 1787466454
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2117008369.java",
+            "id": "2117008369",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "43.7 MB",
+            "memory_percentile": "34.56%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-23",
+            "timestamp": 1787466454
+          }
+        ]
       },
       "title": "Three Consecutive Odds",
       "topics": [
@@ -935,17 +1043,20 @@
       "padded_number": "1822",
       "slug": "sign-of-the-product-of-an-array",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2130351669",
-          "lang": "java",
-          "memory": "45.6 MB",
-          "memory_percentile": "7.41%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-09-04",
-          "timestamp": 1788501854
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2130351669.java",
+            "id": "2130351669",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "45.6 MB",
+            "memory_percentile": "7.41%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-09-04",
+            "timestamp": 1788501854
+          }
+        ]
       },
       "title": "Sign of the Product of an Array",
       "topics": [
@@ -960,17 +1071,20 @@
       "padded_number": "1832",
       "slug": "check-if-the-sentence-is-pangram",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2128649074",
-          "lang": "java",
-          "memory": "43.1 MB",
-          "memory_percentile": "9.85%",
-          "runtime": "5 ms",
-          "runtime_percentile": "10.96%",
-          "submitted_date": "2026-09-02",
-          "timestamp": 1788365004
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2128649074.java",
+            "id": "2128649074",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "43.1 MB",
+            "memory_percentile": "9.85%",
+            "runtime": "5 ms",
+            "runtime_percentile": "10.96%",
+            "submitted_date": "2026-09-02",
+            "timestamp": 1788365004
+          }
+        ]
       },
       "title": "Check if the Sentence Is Pangram",
       "topics": [
@@ -985,17 +1099,20 @@
       "padded_number": "1929",
       "slug": "concatenation-of-array",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2121537067",
-          "lang": "java",
-          "memory": "47.2 MB",
-          "memory_percentile": "6.62%",
-          "runtime": "1 ms",
-          "runtime_percentile": "97.92%",
-          "submitted_date": "2026-08-27",
-          "timestamp": 1787809561
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2121537067.java",
+            "id": "2121537067",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "47.2 MB",
+            "memory_percentile": "6.62%",
+            "runtime": "1 ms",
+            "runtime_percentile": "97.92%",
+            "submitted_date": "2026-08-27",
+            "timestamp": 1787809561
+          }
+        ]
       },
       "title": "Concatenation of Array",
       "topics": [
@@ -1010,17 +1127,20 @@
       "padded_number": "2520",
       "slug": "count-the-digits-that-divide-a-number",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2130333675",
-          "lang": "java",
-          "memory": "42.1 MB",
-          "memory_percentile": "7.23%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-09-04",
-          "timestamp": 1788500752
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2130333675.java",
+            "id": "2130333675",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "42.1 MB",
+            "memory_percentile": "7.23%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-09-04",
+            "timestamp": 1788500752
+          }
+        ]
       },
       "title": "Count the Digits That Divide a Number",
       "topics": [
@@ -1034,17 +1154,20 @@
       "padded_number": "2535",
       "slug": "difference-between-element-sum-and-digit-sum-of-an-array",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2118074920",
-          "lang": "java",
-          "memory": "46.2 MB",
-          "memory_percentile": "14.87%",
-          "runtime": "2 ms",
-          "runtime_percentile": "99.66%",
-          "submitted_date": "2026-08-24",
-          "timestamp": 1787551425
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2118074920.java",
+            "id": "2118074920",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "46.2 MB",
+            "memory_percentile": "14.87%",
+            "runtime": "2 ms",
+            "runtime_percentile": "99.66%",
+            "submitted_date": "2026-08-24",
+            "timestamp": 1787551425
+          }
+        ]
       },
       "title": "Difference Between Element Sum and Digit Sum of an Array",
       "topics": [
@@ -1059,17 +1182,20 @@
       "padded_number": "2652",
       "slug": "sum-multiples",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2121073064",
-          "lang": "java",
-          "memory": "42.5 MB",
-          "memory_percentile": "5.18%",
-          "runtime": "3 ms",
-          "runtime_percentile": "95.90%",
-          "submitted_date": "2026-08-26",
-          "timestamp": 1787763975
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2121073064.java",
+            "id": "2121073064",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "42.5 MB",
+            "memory_percentile": "5.18%",
+            "runtime": "3 ms",
+            "runtime_percentile": "95.90%",
+            "submitted_date": "2026-08-26",
+            "timestamp": 1787763975
+          }
+        ]
       },
       "title": "Sum Multiples",
       "topics": [
@@ -1083,17 +1209,20 @@
       "padded_number": "3065",
       "slug": "minimum-operations-to-exceed-threshold-value-i",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2115830793",
-          "lang": "java",
-          "memory": "44.7 MB",
-          "memory_percentile": "6.66%",
-          "runtime": "0 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-08-22",
-          "timestamp": 1787382155
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2115830793.java",
+            "id": "2115830793",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "44.7 MB",
+            "memory_percentile": "6.66%",
+            "runtime": "0 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-22",
+            "timestamp": 1787382155
+          }
+        ]
       },
       "title": "Minimum Operations to Exceed Threshold Value I",
       "topics": [
@@ -1107,17 +1236,20 @@
       "padded_number": "3232",
       "slug": "find-if-digit-game-can-be-won",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2134765960",
-          "lang": "java",
-          "memory": "45.8 MB",
-          "memory_percentile": "10.15%",
-          "runtime": "1 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-09-08",
-          "timestamp": 1788849734
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2134765960.java",
+            "id": "2134765960",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "45.8 MB",
+            "memory_percentile": "10.15%",
+            "runtime": "1 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-09-08",
+            "timestamp": 1788849734
+          }
+        ]
       },
       "title": "Find if Digit Game Can Be Won",
       "topics": [
@@ -1132,17 +1264,20 @@
       "padded_number": "3925",
       "slug": "concatenate-array-with-reverse",
       "submissions": {
-        "java": {
-          "file": "solution.java",
-          "id": "2115164317",
-          "lang": "java",
-          "memory": "47.2 MB",
-          "memory_percentile": "11.59%",
-          "runtime": "1 ms",
-          "runtime_percentile": "100.00%",
-          "submitted_date": "2026-08-21",
-          "timestamp": 1787323783
-        }
+        "java": [
+          {
+            "file": "submissions/java/submission-2115164317.java",
+            "id": "2115164317",
+            "lang": "java",
+            "latest_file": "solution.java",
+            "memory": "47.2 MB",
+            "memory_percentile": "11.59%",
+            "runtime": "1 ms",
+            "runtime_percentile": "100.00%",
+            "submitted_date": "2026-08-21",
+            "timestamp": 1787323783
+          }
+        ]
       },
       "title": "Concatenate Array With Reverse",
       "topics": [
@@ -1151,6 +1286,6 @@
       ]
     }
   },
-  "updated_at": "2027-01-01T05:50:32Z",
-  "version": 1
+  "updated_at": "2027-01-01T06:15:23Z",
+  "version": 2
 }

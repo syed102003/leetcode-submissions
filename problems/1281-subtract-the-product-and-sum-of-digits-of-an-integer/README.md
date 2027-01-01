@@ -2,10 +2,14 @@
 
 - **LeetCode:** [https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/](https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/)
 - **Difficulty:** Easy
+- **Total Accepted Submissions:** 1
 - **Topics:** Math
+- **Latest Solution File(s):** [`solution.java`](./solution.java)
 
 ## Accepted Submissions
 
-| Language | File | Runtime | Memory | Submitted (UTC) | Submission ID |
+### Java (1)
+
+| Status | Submission ID | File | Runtime | Memory | Submitted (UTC) |
 |---|---|---|---|---|---|
-| Java | [`solution.java`](./solution.java) | 0 ms (100.00%) | 42.3 MB (11.00%) | 2026-08-24 | `2118265043` |
+| **Latest** | `2118265043` | [`submission-2118265043.java`](./submissions/java/submission-2118265043.java) | 0 ms (100.00%) | 42.3 MB (11.00%) | 2026-08-24 |

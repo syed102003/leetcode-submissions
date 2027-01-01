@@ -9,7 +9,6 @@ from typing import Any
 
 STATE_FILE = Path(".leetcode-sync-state.json")
 README_FILE = Path("README.md")
-PROBLEMS_DIR = Path("problems")
 
 LANG_DISPLAY: dict[str, str] = {
     "bash": "Bash",
@@ -57,9 +56,31 @@ def pct(count: int, total: int) -> str:
     return f"{(count / total) * 100:.1f}%"
 
 
-def sort_key(entry: dict[str, Any]) -> tuple[int, str]:
+def problem_sort_key(entry: dict[str, Any]) -> tuple[int, str]:
     raw = str(entry.get("number") or "0")
     return (int(raw) if raw.isdigit() else 999999, str(entry.get("slug") or ""))
+
+
+def submission_sort_key(sub: dict[str, Any]) -> tuple[int, int]:
+    raw_id = str(sub.get("id") or "0")
+    numeric_id = int(raw_id) if raw_id.isdigit() else 0
+    return (int(sub.get("timestamp") or 0), numeric_id)
+
+
+def normalize_submissions(raw_value: Any) -> list[dict[str, Any]]:
+    """Accept both v1 dict and v2 list submission shapes."""
+    if isinstance(raw_value, dict):
+        items = [raw_value]
+    elif isinstance(raw_value, list):
+        items = [item for item in raw_value if isinstance(item, dict)]
+    else:
+        return []
+    by_id: dict[str, dict[str, Any]] = {}
+    for item in items:
+        sub_id = str(item.get("id") or "").strip()
+        if sub_id:
+            by_id[sub_id] = item
+    return sorted(by_id.values(), key=submission_sort_key, reverse=True)
 
 
 def load_state(state_path: Path = STATE_FILE) -> dict[str, Any]:
@@ -72,30 +93,39 @@ def load_state(state_path: Path = STATE_FILE) -> dict[str, Any]:
 
 def render_readme(state: dict[str, Any]) -> str:
     problems_map: dict[str, Any] = state.get("problems") or {}
-    entries = sorted(problems_map.values(), key=sort_key)
+    entries = sorted(problems_map.values(), key=problem_sort_key)
 
     total_problems = len(entries)
-    difficulty_counts: Counter[str] = Counter()
-    language_counts: Counter[str] = Counter()
+    total_submissions = 0
+    diff_problem_counts: Counter[str] = Counter()
+    diff_submission_counts: Counter[str] = Counter()
+    lang_problem_counts: Counter[str] = Counter()
+    lang_submission_counts: Counter[str] = Counter()
     topic_counts: Counter[str] = Counter()
-    total_solutions = 0
 
     for entry in entries:
         difficulty = str(entry.get("difficulty") or "Unknown")
-        difficulty_counts[difficulty] += 1
+        diff_problem_counts[difficulty] += 1
         for topic in entry.get("topics") or []:
             topic_counts[str(topic)] += 1
-        subs = entry.get("submissions") or {}
-        for lang_key in subs:
-            language_counts[str(lang_key)] += 1
-            total_solutions += 1
+
+        raw_subs_map = entry.get("submissions") or {}
+        for lang_key, raw_subs in raw_subs_map.items():
+            sub_list = normalize_submissions(raw_subs)
+            if not sub_list:
+                continue
+            lang_str = str(lang_key)
+            lang_problem_counts[lang_str] += 1
+            lang_submission_counts[lang_str] += len(sub_list)
+            diff_submission_counts[difficulty] += len(sub_list)
+            total_submissions += len(sub_list)
 
     updated_at = state.get("updated_at") or "Not synced yet"
 
     lines = [
         "# LeetCode Solutions — @syed102003",
         "",
-        "> Automated repository for accepted [LeetCode](https://leetcode.com) submissions synced via GitHub Actions.",
+        "> Automated archive of **every accepted** [LeetCode](https://leetcode.com) submission, synced via GitHub Actions.",
         "> Companion repository to [`neetcode-submissions`](https://github.com/syed102003/neetcode-submissions).",
         "",
         "---",
@@ -103,25 +133,31 @@ def render_readme(state: dict[str, Any]) -> str:
         "## Progress Dashboard",
         "",
         f"- **Unique Problems Solved:** {total_problems}",
-        f"- **Total Synced Solutions (across languages):** {total_solutions}",
+        f"- **Total Accepted Submissions Archived:** {total_submissions}",
         f"- **Last Sync Update (UTC):** `{updated_at}`",
         "",
         "### Difficulty Breakdown",
         "",
-        "| Difficulty | Solved | Share | Distribution |",
-        "|---|---:|---:|---|",
+        "| Difficulty | Unique Problems | Share | Accepted Submissions | Distribution (Problems) |",
+        "|---|---:|---:|---:|---|",
     ]
 
     for diff in DIFFICULTY_ORDER:
-        cnt = difficulty_counts.get(diff, 0)
-        lines.append(f"| {diff} | {cnt} | {pct(cnt, total_problems)} | `{progress_bar(cnt, total_problems)}` |")
-
-    unknown_cnt = sum(
-        cnt for diff, cnt in difficulty_counts.items() if diff not in DIFFICULTY_ORDER
-    )
-    if unknown_cnt > 0:
+        p_cnt = diff_problem_counts.get(diff, 0)
+        s_cnt = diff_submission_counts.get(diff, 0)
         lines.append(
-            f"| Unknown | {unknown_cnt} | {pct(unknown_cnt, total_problems)} | `{progress_bar(unknown_cnt, total_problems)}` |"
+            f"| {diff} | {p_cnt} | {pct(p_cnt, total_problems)} | {s_cnt} | `{progress_bar(p_cnt, total_problems)}` |"
+        )
+
+    unknown_problems = sum(
+        cnt for diff, cnt in diff_problem_counts.items() if diff not in DIFFICULTY_ORDER
+    )
+    unknown_subs = sum(
+        cnt for diff, cnt in diff_submission_counts.items() if diff not in DIFFICULTY_ORDER
+    )
+    if unknown_problems > 0:
+        lines.append(
+            f"| Unknown | {unknown_problems} | {pct(unknown_problems, total_problems)} | {unknown_subs} | `{progress_bar(unknown_problems, total_problems)}` |"
         )
 
     lines.extend(
@@ -129,17 +165,24 @@ def render_readme(state: dict[str, Any]) -> str:
             "",
             "### Language Breakdown",
             "",
-            "| Language | Solutions | Share | Distribution |",
-            "|---|---:|---:|---|",
+            "| Language | Unique Problems | Accepted Submissions | Submission Share | Distribution |",
+            "|---|---:|---:|---:|---|",
         ]
     )
 
-    if language_counts:
-        for lang_key, cnt in sorted(language_counts.items(), key=lambda kv: (-kv[1], kv[0])):
+    if lang_submission_counts:
+        for lang_key, s_cnt in sorted(
+            lang_submission_counts.items(), key=lambda kv: (-kv[1], kv[0])
+        ):
             name = LANG_DISPLAY.get(lang_key, lang_key)
-            lines.append(f"| {name} | {cnt} | {pct(cnt, total_solutions)} | `{progress_bar(cnt, total_solutions)}` |")
+            p_cnt = lang_problem_counts.get(lang_key, 0)
+            lines.append(
+                f"| {name} | {p_cnt} | {s_cnt} | {pct(s_cnt, total_submissions)} | `{progress_bar(s_cnt, total_submissions)}` |"
+            )
     else:
-        lines.append("| _No submissions synced yet_ | 0 | 0.0% | `░░░░░░░░░░░░░░░░░░░░` |")
+        lines.append(
+            "| _No submissions synced yet_ | 0 | 0 | 0.0% | `░░░░░░░░░░░░░░░░░░░░` |"
+        )
 
     if topic_counts:
         lines.extend(
@@ -147,7 +190,7 @@ def render_readme(state: dict[str, Any]) -> str:
                 "",
                 "### Top Topics",
                 "",
-                "| Topic | Problems |",
+                "| Topic | Unique Problems |",
                 "|---|---:|",
             ]
         )
@@ -161,8 +204,8 @@ def render_readme(state: dict[str, Any]) -> str:
             "",
             "## Problem Index",
             "",
-            "| # | Problem | Difficulty | Language | Runtime | Memory | Submitted (UTC) | Solution |",
-            "|---:|---|---|---|---|---|---|---|",
+            "| # | Problem | Difficulty | Languages | Submissions | Latest Runtime | Latest Memory | Last Submitted (UTC) | Latest | History |",
+            "|---:|---|---|---|---:|---|---|---|---|---|",
         ]
     )
 
@@ -174,33 +217,44 @@ def render_readme(state: dict[str, Any]) -> str:
             difficulty = entry.get("difficulty", "Unknown")
             folder = entry.get("folder", f"{entry.get('padded_number', '0000')}-{slug}")
             lc_url = f"https://leetcode.com/problems/{slug}/"
-            subs = entry.get("submissions") or {}
 
-            if not subs:
+            raw_subs_map = entry.get("submissions") or {}
+            lang_names: list[str] = []
+            all_subs: list[dict[str, Any]] = []
+            for lang_key in sorted(raw_subs_map):
+                sub_list = normalize_submissions(raw_subs_map[lang_key])
+                if not sub_list:
+                    continue
+                lang_names.append(LANG_DISPLAY.get(lang_key, lang_key))
+                all_subs.extend(sub_list)
+
+            history_link = f"[`README`](./problems/{folder}/README.md)"
+            if not all_subs:
                 lines.append(
-                    f"| {num} | [{title}]({lc_url}) | {difficulty} | - | - | - | - | [`README`](./problems/{folder}/README.md) |"
+                    f"| {num} | [{title}]({lc_url}) | {difficulty} | - | 0 | - | - | - | - | {history_link} |"
                 )
                 continue
 
-            for lang_key in sorted(subs):
-                sub = subs[lang_key]
-                lang_name = LANG_DISPLAY.get(lang_key, lang_key)
-                filename = sub.get("file", "solution")
-                runtime = sub.get("runtime", "N/A")
-                runtime_pct = sub.get("runtime_percentile", "N/A")
-                memory = sub.get("memory", "N/A")
-                memory_pct = sub.get("memory_percentile", "N/A")
-                submitted = sub.get("submitted_date", "N/A")
+            newest = max(all_subs, key=submission_sort_key)
+            runtime = newest.get("runtime", "N/A")
+            runtime_pct = newest.get("runtime_percentile", "N/A")
+            memory = newest.get("memory", "N/A")
+            memory_pct = newest.get("memory_percentile", "N/A")
+            submitted = newest.get("submitted_date", "N/A")
 
-                rt_cell = f"{runtime} ({runtime_pct})" if runtime_pct != "N/A" else runtime
-                mem_cell = f"{memory} ({memory_pct})" if memory_pct != "N/A" else memory
-                sol_link = f"[`{filename}`](./problems/{folder}/{filename})"
-                lines.append(
-                    f"| {num} | [{title}]({lc_url}) | {difficulty} | {lang_name} | {rt_cell} | {mem_cell} | {submitted} | {sol_link} |"
-                )
+            rt_cell = f"{runtime} ({runtime_pct})" if runtime_pct != "N/A" else runtime
+            mem_cell = f"{memory} ({memory_pct})" if memory_pct != "N/A" else memory
+
+            conv_file = newest.get("latest_file") or Path(newest.get("file", "solution")).name
+            latest_link = f"[`{conv_file}`](./problems/{folder}/{conv_file})"
+            langs_cell = ", ".join(lang_names)
+
+            lines.append(
+                f"| {num} | [{title}]({lc_url}) | {difficulty} | {langs_cell} | {len(all_subs)} | {rt_cell} | {mem_cell} | {submitted} | {latest_link} | {history_link} |"
+            )
     else:
         lines.append(
-            "| - | _Run the **Sync LeetCode Submissions** workflow after adding repository secrets._ | - | - | - | - | - | - |"
+            "| - | _Run the **Sync LeetCode Submissions** workflow after adding repository secrets._ | - | - | 0 | - | - | - | - | - |"
         )
 
     lines.extend(
@@ -213,14 +267,17 @@ def render_readme(state: dict[str, Any]) -> str:
             "```text",
             "problems/",
             "  0001-two-sum/",
-            "    README.md         # Problem metadata, difficulty, topics, and submission stats",
-            "    solution.java     # Latest accepted solution per language (deduplicated)",
+            "    README.md                        # Problem metadata & full submission history",
+            "    solution.java                    # Latest accepted solution (convenience copy)",
+            "    submissions/",
+            "      java/",
+            "        submission-<id>.java         # Every accepted Java approach preserved",
             ".github/",
             "  scripts/",
-            "    sync_leetcode.py  # Stdlib-only LeetCode GraphQL sync (no third-party HTTP deps)",
-            "    update_readme.py  # Stdlib-only README dashboard generator",
+            "    sync_leetcode.py                 # Stdlib-only sync & migration (ID-deduplicated)",
+            "    update_readme.py                 # Stdlib-only README dashboard generator",
             "  workflows/",
-            "    sync-leetcode.yml # SHA-pinned scheduled & manual GitHub Actions workflow",
+            "    sync-leetcode.yml                # SHA-pinned 4x daily IST & manual workflow",
             ".leetcode-sync-state.json",
             "README.md",
             "```",
@@ -232,9 +289,8 @@ def render_readme(state: dict[str, Any]) -> str:
             "   - `LEETCODE_SESSION`",
             "   - `LEETCODE_CSRF_TOKEN`",
             "3. Go to **Actions → Sync LeetCode Submissions → Run workflow**.",
-            "   - First run performs a full historical import of accepted submissions.",
-            "   - Subsequent daily scheduled runs sync incrementally.",
-            "   - Use the `full_backfill` checkbox anytime you need to re-scan full history.",
+            "   - Scheduled runs execute four times daily (11:30 AM, 2:00 PM, 6:00 PM, 11:30 PM IST).",
+            "   - Use the `full_backfill` checkbox anytime you need to re-scan full submission history.",
             "",
             "### Security Notes",
             "",

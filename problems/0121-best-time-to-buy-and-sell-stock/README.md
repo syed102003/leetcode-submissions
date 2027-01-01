@@ -2,10 +2,14 @@
 
 - **LeetCode:** [https://leetcode.com/problems/best-time-to-buy-and-sell-stock/](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
 - **Difficulty:** Easy
+- **Total Accepted Submissions:** 1
 - **Topics:** Array, Dynamic Programming
+- **Latest Solution File(s):** [`solution.java`](./solution.java)
 
 ## Accepted Submissions
 
-| Language | File | Runtime | Memory | Submitted (UTC) | Submission ID |
+### Java (1)
+
+| Status | Submission ID | File | Runtime | Memory | Submitted (UTC) |
 |---|---|---|---|---|---|
-| Java | [`solution.java`](./solution.java) | 1 ms (99.94%) | 94.8 MB (6.60%) | 2026-08-21 | `2115121537` |
+| **Latest** | `2115121537` | [`submission-2115121537.java`](./submissions/java/submission-2115121537.java) | 1 ms (99.94%) | 94.8 MB (6.60%) | 2026-08-21 |

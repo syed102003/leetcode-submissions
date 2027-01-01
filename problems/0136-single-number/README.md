@@ -2,10 +2,14 @@
 
 - **LeetCode:** [https://leetcode.com/problems/single-number/](https://leetcode.com/problems/single-number/)
 - **Difficulty:** Easy
+- **Total Accepted Submissions:** 1
 - **Topics:** Array, Bit Manipulation
+- **Latest Solution File(s):** [`solution.java`](./solution.java)
 
 ## Accepted Submissions
 
-| Language | File | Runtime | Memory | Submitted (UTC) | Submission ID |
+### Java (1)
+
+| Status | Submission ID | File | Runtime | Memory | Submitted (UTC) |
 |---|---|---|---|---|---|
-| Java | [`solution.java`](./solution.java) | 1 ms (99.92%) | 47.1 MB (5.12%) | 2026-08-28 | `2122622681` |
+| **Latest** | `2122622681` | [`submission-2122622681.java`](./submissions/java/submission-2122622681.java) | 1 ms (99.92%) | 47.1 MB (5.12%) | 2026-08-28 |

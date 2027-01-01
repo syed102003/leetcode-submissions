@@ -2,10 +2,14 @@
 
 - **LeetCode:** [https://leetcode.com/problems/average-salary-excluding-the-minimum-and-maximum-salary/](https://leetcode.com/problems/average-salary-excluding-the-minimum-and-maximum-salary/)
 - **Difficulty:** Easy
+- **Total Accepted Submissions:** 1
 - **Topics:** Array, Sorting
+- **Latest Solution File(s):** [`solution.java`](./solution.java)
 
 ## Accepted Submissions
 
-| Language | File | Runtime | Memory | Submitted (UTC) | Submission ID |
+### Java (1)
+
+| Status | Submission ID | File | Runtime | Memory | Submitted (UTC) |
 |---|---|---|---|---|---|
-| Java | [`solution.java`](./solution.java) | 3 ms (18.99%) | 45.7 MB (9.47%) | 2026-08-25 | `2119338666` |
+| **Latest** | `2119338666` | [`submission-2119338666.java`](./submissions/java/submission-2119338666.java) | 3 ms (18.99%) | 45.7 MB (9.47%) | 2026-08-25 |

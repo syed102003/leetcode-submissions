@@ -2,10 +2,14 @@
 
 - **LeetCode:** [https://leetcode.com/problems/concatenate-array-with-reverse/](https://leetcode.com/problems/concatenate-array-with-reverse/)
 - **Difficulty:** Easy
+- **Total Accepted Submissions:** 1
 - **Topics:** Array, Simulation
+- **Latest Solution File(s):** [`solution.java`](./solution.java)
 
 ## Accepted Submissions
 
-| Language | File | Runtime | Memory | Submitted (UTC) | Submission ID |
+### Java (1)
+
+| Status | Submission ID | File | Runtime | Memory | Submitted (UTC) |
 |---|---|---|---|---|---|
-| Java | [`solution.java`](./solution.java) | 1 ms (100.00%) | 47.2 MB (11.59%) | 2026-08-21 | `2115164317` |
+| **Latest** | `2115164317` | [`submission-2115164317.java`](./submissions/java/submission-2115164317.java) | 1 ms (100.00%) | 47.2 MB (11.59%) | 2026-08-21 |
