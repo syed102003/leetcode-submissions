@@ -1,0 +1,16 @@
+# Python / local artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+*.cookie
+cookies.txt
+secrets.json
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
