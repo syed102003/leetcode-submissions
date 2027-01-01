@@ -9,8 +9,15 @@ on:
         type: boolean
         default: false
   schedule:
-    # Runs daily at 06:00 UTC (11:30 IST)
+    # Four daily runs (Indian Standard Time, UTC+05:30):
+    # - 11:30 AM IST → 06:00 UTC
+    # - 2:00 PM IST  → 08:30 UTC
+    # - 6:00 PM IST  → 12:30 UTC
+    # - 11:30 PM IST → 18:00 UTC
     - cron: "0 6 * * *"
+    - cron: "30 8 * * *"
+    - cron: "30 12 * * *"
+    - cron: "0 18 * * *"
 
 permissions:
   contents: write
