@@ -106,10 +106,11 @@ class TestMultiSubmissionSync(unittest.TestCase):
 
         readme_text = (folder / "README.md").read_text(encoding="utf-8")
         self.assertIn("### Java (3)", readme_text)
-        self.assertIn("| **Latest** | `1002` |", readme_text)
+        self.assertIn("| **Latest, Best** | `1002` |", readme_text)
         self.assertIn("| Archived | `1001` |", readme_text)
         self.assertIn("| Archived | `1000` |", readme_text)
         self.assertIn("Total Accepted Submissions:** 3", readme_text)
+        self.assertEqual((folder / "best-solution.java").read_text(encoding="utf-8"), "class V2 {}\n")
 
     def test_multiple_languages_including_shared_extension(self):
         state = {"version": 2, "last_synced_timestamp": 0, "problems": {}}
@@ -280,6 +281,126 @@ class TestMultiSubmissionSync(unittest.TestCase):
         folder = self.problems_dir / "0001-two-sum"
         self.assertEqual((folder / "solution.java").read_text(encoding="utf-8"), "class Latest {}\n")
         self.assertEqual((folder / "submissions" / "java" / "submission-7001.java").read_text(encoding="utf-8"), "class Older {}\n")
+
+    def test_best_selection_faster_runtime_and_memory_tiebreaker(self):
+        state = {"version": 2, "last_synced_timestamp": 0, "problems": {}}
+        # Latest is slower (24 ms, 81.3 MB); older is faster (17 ms, 108.2 MB) -> 17 ms wins Best!
+        sync_mod.apply_submission(
+            state,
+            _summary("8001", "java", 1700000100),
+            _details("class Fast {}", 1700000100, rt="17 ms", mem="108.2 MB"),
+            self.problems_dir,
+        )
+        sync_mod.apply_submission(
+            state,
+            _summary("8002", "java", 1700000200),
+            _details("class LatestSlow {}", 1700000200, rt="24 ms", mem="81.3 MB"),
+            self.problems_dir,
+        )
+        folder = self.problems_dir / "0001-two-sum"
+        self.assertEqual((folder / "solution.java").read_text(encoding="utf-8"), "class LatestSlow {}\n")
+        self.assertEqual((folder / "best-solution.java").read_text(encoding="utf-8"), "class Fast {}\n")
+        entry = state["problems"]["0001-two-sum"]
+        self.assertEqual(entry["latest_by_language"]["java"], "8002")
+        self.assertEqual(entry["best_by_language"]["java"], "8001")
+        readme_text = (folder / "README.md").read_text(encoding="utf-8")
+        self.assertIn("| **Latest** | `8002` |", readme_text)
+        self.assertIn("| **Best** | `8001` |", readme_text)
+
+        # Equal runtime tie-break uses lower memory!
+        sync_mod.apply_submission(
+            state,
+            _summary("8003", "java", 1700000050),
+            _details("class EqualRtLessMem {}", 1700000050, rt="17 ms", mem="90.0 MB"),
+            self.problems_dir,
+        )
+        entry = state["problems"]["0001-two-sum"]
+        self.assertEqual((folder / "solution.java").read_text(encoding="utf-8"), "class LatestSlow {}\n")
+        self.assertEqual((folder / "best-solution.java").read_text(encoding="utf-8"), "class EqualRtLessMem {}\n")
+        self.assertEqual(entry["best_by_language"]["java"], "8003")
+
+    def test_best_selection_missing_metrics_never_treated_as_zero(self):
+        state = {"version": 2, "last_synced_timestamp": 0, "problems": {}}
+        sync_mod.apply_submission(
+            state,
+            _summary("8101", "java", 1700000200),
+            _details("class MissingRt {}", 1700000200, rt="N/A", mem="10 MB"),
+            self.problems_dir,
+        )
+        sync_mod.apply_submission(
+            state,
+            _summary("8102", "java", 1700000100),
+            _details("class RealRt {}", 1700000100, rt="10 ms", mem="60 MB"),
+            self.problems_dir,
+        )
+        sync_mod.apply_submission(
+            state,
+            _summary("8103", "java", 1700000050),
+            _details("class SameRtMissingMem {}", 1700000050, rt="10 ms", mem="N/A"),
+            self.problems_dir,
+        )
+        entry = state["problems"]["0001-two-sum"]
+        self.assertEqual(entry["latest_by_language"]["java"], "8101")
+        self.assertEqual(entry["best_by_language"]["java"], "8102")
+        folder = self.problems_dir / "0001-two-sum"
+        self.assertEqual((folder / "solution.java").read_text(encoding="utf-8"), "class MissingRt {}\n")
+        self.assertEqual((folder / "best-solution.java").read_text(encoding="utf-8"), "class RealRt {}\n")
+
+    def test_best_selection_does_not_compare_across_languages(self):
+        state = {"version": 2, "last_synced_timestamp": 0, "problems": {}}
+        sync_mod.apply_submission(
+            state,
+            _summary("8201", "java", 1700000100),
+            _details("class SlowJava {}", 1700000100, rt="50 ms", mem="80 MB"),
+            self.problems_dir,
+        )
+        sync_mod.apply_submission(
+            state,
+            _summary("8202", "python3", 1700000200),
+            _details("class FastPy: pass", 1700000200, rt="1 ms", mem="10 MB"),
+            self.problems_dir,
+        )
+        entry = state["problems"]["0001-two-sum"]
+        # Each language tracks its own best independently!
+        self.assertEqual(entry["best_by_language"], {"java": "8201", "python3": "8202"})
+        folder = self.problems_dir / "0001-two-sum"
+        self.assertEqual((folder / "best-solution.java").read_text(encoding="utf-8"), "class SlowJava {}\n")
+        self.assertEqual((folder / "best-solution.py").read_text(encoding="utf-8"), "class FastPy: pass\n")
+
+        # Shared extension (python vs python3): active/latest language determines best-solution.py
+        # without comparing python runtime against python3 runtime.
+        sync_mod.apply_submission(
+            state,
+            _summary("8203", "python", 1700000300),
+            _details("class SlowerPy2: pass", 1700000300, rt="99 ms", mem="99 MB"),
+            self.problems_dir,
+        )
+        entry = state["problems"]["0001-two-sum"]
+        self.assertEqual(entry["best_by_language"]["python"], "8203")
+        self.assertEqual(entry["best_by_language"]["python3"], "8202")
+        self.assertEqual((folder / "best-solution.py").read_text(encoding="utf-8"), "class SlowerPy2: pass\n")
+
+    def test_best_and_latest_idempotent_refresh_and_backfill_safety(self):
+        state = {"version": 2, "last_synced_timestamp": 0, "problems": {}}
+        sync_mod.apply_submission(
+            state,
+            _summary("8301", "java", 1700000200),
+            _details("class Latest {}", 1700000200, rt="10 ms", mem="50 MB"),
+            self.problems_dir,
+        )
+        # Recover an older faster approach during backfill -> Latest stays 8301, Best becomes 8300!
+        sync_mod.apply_submission(
+            state,
+            _summary("8300", "java", 1700000100),
+            _details("class OlderFaster {}", 1700000100, rt="2 ms", mem="60 MB"),
+            self.problems_dir,
+        )
+        folder = self.problems_dir / "0001-two-sum"
+        self.assertEqual((folder / "solution.java").read_text(encoding="utf-8"), "class Latest {}\n")
+        self.assertEqual((folder / "best-solution.java").read_text(encoding="utf-8"), "class OlderFaster {}\n")
+        # Refreshing twice produces zero changes (idempotent).
+        self.assertFalse(sync_mod.refresh_best_and_latest(state, self.problems_dir))
+        self.assertFalse(sync_mod.refresh_best_and_latest(state, self.problems_dir))
 
     def test_security_guards(self):
         self.assertEqual(sync_mod.sanitize_slug("../../Two Sum!!"), "two-sum")

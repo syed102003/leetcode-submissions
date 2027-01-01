@@ -7,7 +7,8 @@ redirect-handling vulnerabilities. Security properties:
 - Enforces HTTPS-only requests to leetcode.com and blocks cross-origin redirects.
 - Sanitizes problem slugs and validates numeric submission IDs against traversal.
 - Preserves EVERY Accepted submission under submissions/<lang>/submission-<id>.<ext>,
-  while keeping solution.<ext> as the latest-submission convenience file.
+  while keeping solution.<ext> (latest) and best-solution.<ext> (best-performing
+  per language by lowest reported runtime, then memory).
 - Deduplicates strictly by submission ID, with a safe timestamp overlap window.
 """
 
@@ -187,10 +188,77 @@ def format_timestamp(epoch_seconds: int) -> str:
     return datetime.fromtimestamp(epoch_seconds, tz=timezone.utc).strftime("%Y-%m-%d")
 
 
+_RUNTIME_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(ms|msec|s|sec|seconds?)\s*$", re.IGNORECASE)
+_MEMORY_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(b|kb|mb|gb)\s*$", re.IGNORECASE)
+
+
+def parse_metric_ms(raw: Any) -> float | None:
+    """Parse a LeetCode runtime string into milliseconds. Missing/invalid -> None."""
+    if raw is None:
+        return None
+    match = _RUNTIME_RE.match(str(raw))
+    if not match:
+        return None
+    value = float(match.group(1))
+    unit = match.group(2).lower()
+    if value < 0:
+        return None
+    if unit.startswith("m"):
+        return value
+    return value * 1000.0
+
+
+def parse_metric_mb(raw: Any) -> float | None:
+    """Parse a LeetCode memory string into megabytes. Missing/invalid -> None."""
+    if raw is None:
+        return None
+    match = _MEMORY_RE.match(str(raw))
+    if not match:
+        return None
+    value = float(match.group(1))
+    unit = match.group(2).lower()
+    if value < 0:
+        return None
+    factors = {
+        "b": 1.0 / (1024.0 * 1024.0),
+        "kb": 1.0 / 1024.0,
+        "mb": 1.0,
+        "gb": 1024.0,
+    }
+    return value * factors[unit]
+
+
 def submission_sort_key(sub: dict[str, Any]) -> tuple[int, int]:
     raw_id = str(sub.get("id") or "0")
     numeric_id = int(raw_id) if raw_id.isdigit() else 0
     return (int(sub.get("timestamp") or 0), numeric_id)
+
+
+def best_submission_sort_key(sub: dict[str, Any]) -> tuple[int, float, int, float, int, int]:
+    """Ranking key for selecting the best submission WITHIN a single language.
+
+    Lower runtime wins; equal runtime breaks ties by lower memory. Missing
+    metrics always rank behind present metrics (never treated as 0). Remaining
+    ties favor the newer submission, then higher numeric submission ID.
+    """
+    rt_ms = parse_metric_ms(sub.get("runtime"))
+    mem_mb = parse_metric_mb(sub.get("memory"))
+    ts, sub_id = submission_sort_key(sub)
+    return (
+        0 if rt_ms is not None else 1,
+        rt_ms if rt_ms is not None else float("inf"),
+        0 if mem_mb is not None else 1,
+        mem_mb if mem_mb is not None else float("inf"),
+        -ts,
+        -sub_id,
+    )
+
+
+def select_best_submission(sub_list: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Select the best-performing submission from a single-language list."""
+    if not sub_list:
+        return None
+    return min(sub_list, key=best_submission_sort_key)
 
 
 def normalize_lang_submissions(raw_value: Any) -> list[dict[str, Any]]:
@@ -218,6 +286,10 @@ def archive_relpath(lang: str, sub_id: str) -> str:
 
 def latest_filename(lang: str) -> str:
     return f"solution.{LANG_TO_EXTENSION[lang]}"
+
+
+def best_filename(lang: str) -> str:
+    return f"best-solution.{LANG_TO_EXTENSION[lang]}"
 
 
 def collect_archived_submission_ids(
@@ -261,6 +333,80 @@ def find_latest_submission_for_ext(
     return max(candidates, key=submission_sort_key)
 
 
+def select_best_submission_for_ext(
+    submissions_map: dict[str, list[dict[str, Any]]],
+    ext: str,
+) -> dict[str, Any] | None:
+    """Select best submission for a shared file extension without cross-language ranking.
+
+    If multiple language keys share an extension (e.g. python and python3),
+    select the language with the most recent accepted submission and return
+    that language's own best-performing submission.
+    """
+    latest_for_ext = find_latest_submission_for_ext(submissions_map, ext)
+    if latest_for_ext is None:
+        return None
+    active_lang = str(latest_for_ext.get("lang") or "").lower()
+    lang_subs = submissions_map.get(active_lang) or []
+    return select_best_submission(lang_subs)
+
+
+def sync_convenience_files(folder: Path, entry: dict[str, Any]) -> bool:
+    """Update latest_by_language, best_by_language, solution.<ext>, and best-solution.<ext>.
+
+    Copies strictly from archived files under submissions/<lang>/ so no archived
+    approach is ever modified or deleted. Returns True if any file or pointer changed.
+    """
+    raw_subs_map = entry.get("submissions") or {}
+    subs_map: dict[str, list[dict[str, Any]]] = {
+        str(lang_key).lower(): normalize_lang_submissions(raw_val)
+        for lang_key, raw_val in raw_subs_map.items()
+    }
+    subs_map = {k: v for k, v in subs_map.items() if v}
+
+    new_latest_map: dict[str, str] = {}
+    new_best_map: dict[str, str] = {}
+    exts: set[str] = set()
+
+    for lang_key in sorted(subs_map):
+        sub_list = subs_map[lang_key]
+        new_latest_map[lang_key] = str(sub_list[0]["id"])
+        best_sub = select_best_submission(sub_list)
+        if best_sub is not None:
+            new_best_map[lang_key] = str(best_sub["id"])
+        if lang_key in LANG_TO_EXTENSION:
+            exts.add(LANG_TO_EXTENSION[lang_key])
+
+    changed = (
+        entry.get("latest_by_language") != new_latest_map
+        or entry.get("best_by_language") != new_best_map
+    )
+    entry["latest_by_language"] = new_latest_map
+    entry["best_by_language"] = new_best_map
+
+    if not folder.is_dir():
+        return changed
+
+    for ext in sorted(exts):
+        latest_sub = find_latest_submission_for_ext(subs_map, ext)
+        if latest_sub is not None:
+            src = folder / str(latest_sub.get("file") or "")
+            dst = folder / f"solution.{ext}"
+            if src.is_file() and (not dst.is_file() or dst.read_bytes() != src.read_bytes()):
+                shutil.copyfile(src, dst)
+                changed = True
+
+        best_sub = select_best_submission_for_ext(subs_map, ext)
+        if best_sub is not None:
+            src = folder / str(best_sub.get("file") or "")
+            dst = folder / f"best-solution.{ext}"
+            if src.is_file() and (not dst.is_file() or dst.read_bytes() != src.read_bytes()):
+                shutil.copyfile(src, dst)
+                changed = True
+
+    return changed
+
+
 def load_state(path: Path = STATE_FILE) -> dict[str, Any]:
     if not path.exists():
         return {"version": STATE_VERSION, "last_synced_timestamp": 0, "problems": {}}
@@ -298,8 +444,9 @@ def write_problem_readme(folder: Path, entry: dict[str, Any]) -> None:
     subs_map = {k: v for k, v in subs_map.items() if v}
     total_count = sum(len(v) for v in subs_map.values())
 
-    # Identify convenience latest files per extension.
+    # Identify convenience latest and best files per extension.
     latest_links: list[str] = []
+    best_links: list[str] = []
     seen_exts: set[str] = set()
     for lang_key in sorted(subs_map):
         if lang_key not in LANG_TO_EXTENSION:
@@ -308,8 +455,8 @@ def write_problem_readme(folder: Path, entry: dict[str, Any]) -> None:
         if ext in seen_exts:
             continue
         seen_exts.add(ext)
-        conv = f"solution.{ext}"
-        latest_links.append(f"[`{conv}`](./{conv})")
+        latest_links.append(f"[`solution.{ext}`](./solution.{ext})")
+        best_links.append(f"[`best-solution.{ext}`](./best-solution.{ext})")
 
     lines = [
         f"# {number}. {title}",
@@ -321,9 +468,19 @@ def write_problem_readme(folder: Path, entry: dict[str, Any]) -> None:
     if topics:
         lines.append(f"- **Topics:** {', '.join(topics)}")
     if latest_links:
-        lines.append(f"- **Latest Solution File(s):** {', '.join(latest_links)}")
+        lines.append(f"- **Latest Solution:** {', '.join(latest_links)}")
+    if best_links:
+        lines.append(f"- **Best Recorded Solution:** {', '.join(best_links)}")
 
-    lines.extend(["", "## Accepted Submissions", ""])
+    lines.extend(
+        [
+            "",
+            "## Accepted Submissions",
+            "",
+            "> **Note:** **Latest** is the most recently accepted submission. **Best** is selected within each language by lowest LeetCode-reported runtime, breaking ties by lowest memory (missing values never count as `0`). Single-run judge timings fluctuate and do not by themselves prove algorithmic superiority.",
+            "",
+        ]
+    )
 
     if not subs_map:
         lines.append("_No accepted submissions archived yet._")
@@ -334,6 +491,10 @@ def write_problem_readme(folder: Path, entry: dict[str, Any]) -> None:
     for lang_key in sorted(subs_map):
         lang_name = LANG_DISPLAY.get(lang_key, lang_key)
         sub_list = subs_map[lang_key]
+        latest_id = str(sub_list[0].get("id") or "")
+        best_sub = select_best_submission(sub_list)
+        best_id = str(best_sub.get("id") or "") if best_sub is not None else ""
+
         lines.extend(
             [
                 f"### {lang_name} ({len(sub_list)})",
@@ -342,9 +503,18 @@ def write_problem_readme(folder: Path, entry: dict[str, Any]) -> None:
                 "|---|---|---|---|---|---|",
             ]
         )
-        for idx, sub in enumerate(sub_list):
-            status = "**Latest**" if idx == 0 else "Archived"
-            sub_id = sub.get("id", "N/A")
+        for sub in sub_list:
+            sub_id = str(sub.get("id") or "N/A")
+            is_latest = sub_id == latest_id
+            is_best = sub_id == best_id
+            if is_latest and is_best:
+                status = "**Latest, Best**"
+            elif is_latest:
+                status = "**Latest**"
+            elif is_best:
+                status = "**Best**"
+            else:
+                status = "Archived"
             file_rel = sub.get("file", "")
             file_label = Path(file_rel).name if file_rel else "solution"
             file_cell = f"[`{file_label}`](./{file_rel})" if file_rel else "-"
@@ -428,11 +598,41 @@ def migrate_state_and_archive(
             new_subs_map[norm_lang] = migrated_list
 
         entry["submissions"] = new_subs_map
+        conv_changed = sync_convenience_files(folder, entry)
+        if conv_changed:
+            changed = True
+            entry_changed = True
         if entry_changed or not (folder / "README.md").is_file():
             if folder.is_dir():
                 write_problem_readme(folder, entry)
 
     state["version"] = STATE_VERSION
+    return changed
+
+
+def refresh_best_and_latest(
+    state: dict[str, Any],
+    problems_dir: Path = PROBLEMS_DIR,
+) -> bool:
+    """Recompute latest/best pointers, convenience files, and per-problem READMEs."""
+    changed = False
+    for folder_name, entry in sorted((state.get("problems") or {}).items()):
+        if not isinstance(entry, dict):
+            continue
+        folder = problems_dir / str(entry.get("folder") or folder_name)
+        entry_changed = sync_convenience_files(folder, entry)
+        if entry_changed:
+            changed = True
+        if folder.is_dir():
+            old_readme = (
+                (folder / "README.md").read_text(encoding="utf-8")
+                if (folder / "README.md").is_file()
+                else None
+            )
+            write_problem_readme(folder, entry)
+            new_readme = (folder / "README.md").read_text(encoding="utf-8")
+            if new_readme != old_readme:
+                changed = True
     return changed
 
 
@@ -653,14 +853,6 @@ def apply_submission(
     updated_lang_subs.sort(key=submission_sort_key, reverse=True)
     subs_map[lang] = updated_lang_subs
 
-    # Only update convenience solution.<ext> if this submission is the newest for ext
-    # (or if the convenience file does not exist yet).
-    newest_for_ext = find_latest_submission_for_ext(subs_map, ext)
-    if not conv_path.is_file() or (
-        newest_for_ext is not None and str(newest_for_ext.get("id")) == sub_id
-    ):
-        conv_path.write_text(formatted_code, encoding="utf-8")
-
     entry = {
         "number": str(raw_number or "0"),
         "padded_number": padded_num,
@@ -672,6 +864,7 @@ def apply_submission(
         "submissions": subs_map,
     }
 
+    sync_convenience_files(problem_folder, entry)
     problems_map[folder_name] = entry
     write_problem_readme(problem_folder, entry)
     if sub_ts > int(state.get("last_synced_timestamp") or 0):
@@ -690,8 +883,12 @@ def main() -> int:
 
     state = load_state()
     migrated = migrate_state_and_archive(state, PROBLEMS_DIR)
+    refreshed = refresh_best_and_latest(state, PROBLEMS_DIR)
     if migrated:
         log("Migrated existing state and solution files to v2 per-submission archive layout.")
+        save_state(state)
+    elif refreshed:
+        log("Refreshed best/latest convenience files and per-problem READMEs.")
         save_state(state)
 
     since_ts = 0 if full_backfill else int(state.get("last_synced_timestamp") or 0)

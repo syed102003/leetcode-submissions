@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -65,6 +66,49 @@ def submission_sort_key(sub: dict[str, Any]) -> tuple[int, int]:
     raw_id = str(sub.get("id") or "0")
     numeric_id = int(raw_id) if raw_id.isdigit() else 0
     return (int(sub.get("timestamp") or 0), numeric_id)
+
+
+_RUNTIME_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(ms|msec|s|sec|seconds?)\s*$", re.IGNORECASE)
+_MEMORY_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*(b|kb|mb|gb)\s*$", re.IGNORECASE)
+
+
+def parse_metric_ms(raw: Any) -> float | None:
+    if raw is None:
+        return None
+    match = _RUNTIME_RE.match(str(raw))
+    if not match:
+        return None
+    value = float(match.group(1))
+    if value < 0:
+        return None
+    return value if match.group(2).lower().startswith("m") else value * 1000.0
+
+
+def parse_metric_mb(raw: Any) -> float | None:
+    if raw is None:
+        return None
+    match = _MEMORY_RE.match(str(raw))
+    if not match:
+        return None
+    value = float(match.group(1))
+    if value < 0:
+        return None
+    factors = {"b": 1.0 / (1024.0 * 1024.0), "kb": 1.0 / 1024.0, "mb": 1.0, "gb": 1024.0}
+    return value * factors[match.group(2).lower()]
+
+
+def best_submission_sort_key(sub: dict[str, Any]) -> tuple[int, float, int, float, int, int]:
+    rt_ms = parse_metric_ms(sub.get("runtime"))
+    mem_mb = parse_metric_mb(sub.get("memory"))
+    ts, sub_id = submission_sort_key(sub)
+    return (
+        0 if rt_ms is not None else 1,
+        rt_ms if rt_ms is not None else float("inf"),
+        0 if mem_mb is not None else 1,
+        mem_mb if mem_mb is not None else float("inf"),
+        -ts,
+        -sub_id,
+    )
 
 
 def normalize_submissions(raw_value: Any) -> list[dict[str, Any]]:
@@ -136,6 +180,8 @@ def render_readme(state: dict[str, Any]) -> str:
         f"- **Total Accepted Submissions Archived:** {total_submissions}",
         f"- **Last Sync Update (UTC):** `{updated_at}`",
         "",
+        "> **Latest vs Best:** Each problem maintains both `solution.<ext>` (**Latest**, most recently accepted submission) and `best-solution.<ext>` (**Best**, lowest LeetCode-reported runtime within that language, breaking ties by lowest memory; missing values never count as `0`). Single LeetCode judge measurements fluctuate and do not by themselves prove one approach is algorithmically superior. Every accepted approach remains archived under `submissions/<language>/`.",
+        "",
         "### Difficulty Breakdown",
         "",
         "| Difficulty | Unique Problems | Share | Accepted Submissions | Distribution (Problems) |",
@@ -204,8 +250,8 @@ def render_readme(state: dict[str, Any]) -> str:
             "",
             "## Problem Index",
             "",
-            "| # | Problem | Difficulty | Languages | Submissions | Latest Runtime | Latest Memory | Last Submitted (UTC) | Latest | History |",
-            "|---:|---|---|---|---:|---|---|---|---|---|",
+            "| # | Problem | Difficulty | Languages | Submissions | Latest Runtime / Memory | Best (same lang) | Last Submitted (UTC) | Latest | Best | History |",
+            "|---:|---|---|---|---:|---|---|---|---|---|---|",
         ]
     )
 
@@ -221,40 +267,56 @@ def render_readme(state: dict[str, Any]) -> str:
             raw_subs_map = entry.get("submissions") or {}
             lang_names: list[str] = []
             all_subs: list[dict[str, Any]] = []
+            normalized_by_lang: dict[str, list[dict[str, Any]]] = {}
             for lang_key in sorted(raw_subs_map):
                 sub_list = normalize_submissions(raw_subs_map[lang_key])
                 if not sub_list:
                     continue
+                normalized_by_lang[str(lang_key)] = sub_list
                 lang_names.append(LANG_DISPLAY.get(lang_key, lang_key))
                 all_subs.extend(sub_list)
 
             history_link = f"[`README`](./problems/{folder}/README.md)"
             if not all_subs:
                 lines.append(
-                    f"| {num} | [{title}]({lc_url}) | {difficulty} | - | 0 | - | - | - | - | {history_link} |"
+                    f"| {num} | [{title}]({lc_url}) | {difficulty} | - | 0 | - | - | - | - | - | {history_link} |"
                 )
                 continue
 
             newest = max(all_subs, key=submission_sort_key)
-            runtime = newest.get("runtime", "N/A")
-            runtime_pct = newest.get("runtime_percentile", "N/A")
-            memory = newest.get("memory", "N/A")
-            memory_pct = newest.get("memory_percentile", "N/A")
+            active_lang = str(newest.get("lang") or "")
+            best = min(
+                normalized_by_lang.get(active_lang, [newest]),
+                key=best_submission_sort_key,
+            )
+
+            latest_rt = newest.get("runtime", "N/A")
+            latest_mem = newest.get("memory", "N/A")
+            best_rt = best.get("runtime", "N/A")
+            best_mem = best.get("memory", "N/A")
             submitted = newest.get("submitted_date", "N/A")
 
-            rt_cell = f"{runtime} ({runtime_pct})" if runtime_pct != "N/A" else runtime
-            mem_cell = f"{memory} ({memory_pct})" if memory_pct != "N/A" else memory
+            latest_metrics = f"{latest_rt} / {latest_mem}"
+            best_metrics = (
+                f"{best_rt} / {best_mem} (=)"
+                if str(best.get("id")) == str(newest.get("id"))
+                else f"{best_rt} / {best_mem}"
+            )
 
-            conv_file = newest.get("latest_file") or Path(newest.get("file", "solution")).name
+            conv_file = newest.get("latest_file") or "solution"
+            best_conv_file = (
+                f"best-{conv_file}" if conv_file.startswith("solution.") else f"best-solution"
+            )
             latest_link = f"[`{conv_file}`](./problems/{folder}/{conv_file})"
+            best_link = f"[`{best_conv_file}`](./problems/{folder}/{best_conv_file})"
             langs_cell = ", ".join(lang_names)
 
             lines.append(
-                f"| {num} | [{title}]({lc_url}) | {difficulty} | {langs_cell} | {len(all_subs)} | {rt_cell} | {mem_cell} | {submitted} | {latest_link} | {history_link} |"
+                f"| {num} | [{title}]({lc_url}) | {difficulty} | {langs_cell} | {len(all_subs)} | {latest_metrics} | {best_metrics} | {submitted} | {latest_link} | {best_link} | {history_link} |"
             )
     else:
         lines.append(
-            "| - | _Run the **Sync LeetCode Submissions** workflow after adding repository secrets._ | - | - | 0 | - | - | - | - | - |"
+            "| - | _Run the **Sync LeetCode Submissions** workflow after adding repository secrets._ | - | - | 0 | - | - | - | - | - | - |"
         )
 
     lines.extend(
@@ -269,6 +331,7 @@ def render_readme(state: dict[str, Any]) -> str:
             "  0001-two-sum/",
             "    README.md                        # Problem metadata & full submission history",
             "    solution.java                    # Latest accepted solution (convenience copy)",
+            "    best-solution.java               # Best-performing accepted solution (same lang)",
             "    submissions/",
             "      java/",
             "        submission-<id>.java         # Every accepted Java approach preserved",

@@ -2,8 +2,14 @@
   "last_synced_timestamp": 1798783342,
   "problems": {
     "0001-two-sum": {
+      "best_by_language": {
+        "java": "2198372109"
+      },
       "difficulty": "Easy",
       "folder": "0001-two-sum",
+      "latest_by_language": {
+        "java": "2198372109"
+      },
       "number": "1",
       "padded_number": "0001",
       "slug": "two-sum",
@@ -42,8 +48,14 @@
       ]
     },
     "0011-container-with-most-water": {
+      "best_by_language": {
+        "java": "2117034580"
+      },
       "difficulty": "Medium",
       "folder": "0011-container-with-most-water",
+      "latest_by_language": {
+        "java": "2117034580"
+      },
       "number": "11",
       "padded_number": "0011",
       "slug": "container-with-most-water",
@@ -71,8 +83,14 @@
       ]
     },
     "0014-longest-common-prefix": {
+      "best_by_language": {
+        "java": "2126861339"
+      },
       "difficulty": "Easy",
       "folder": "0014-longest-common-prefix",
+      "latest_by_language": {
+        "java": "2126861339"
+      },
       "number": "14",
       "padded_number": "0014",
       "slug": "longest-common-prefix",
@@ -100,8 +118,14 @@
       ]
     },
     "0016-3sum-closest": {
+      "best_by_language": {
+        "java": "2119322883"
+      },
       "difficulty": "Medium",
       "folder": "0016-3sum-closest",
+      "latest_by_language": {
+        "java": "2119322883"
+      },
       "number": "16",
       "padded_number": "0016",
       "slug": "3sum-closest",
@@ -129,8 +153,14 @@
       ]
     },
     "0026-remove-duplicates-from-sorted-array": {
+      "best_by_language": {
+        "java": "2113539436"
+      },
       "difficulty": "Easy",
       "folder": "0026-remove-duplicates-from-sorted-array",
+      "latest_by_language": {
+        "java": "2113539436"
+      },
       "number": "26",
       "padded_number": "0026",
       "slug": "remove-duplicates-from-sorted-array",
@@ -157,8 +187,14 @@
       ]
     },
     "0027-remove-element": {
+      "best_by_language": {
+        "java": "2113550847"
+      },
       "difficulty": "Easy",
       "folder": "0027-remove-element",
+      "latest_by_language": {
+        "java": "2113550847"
+      },
       "number": "27",
       "padded_number": "0027",
       "slug": "remove-element",
@@ -185,8 +221,14 @@
       ]
     },
     "0035-search-insert-position": {
+      "best_by_language": {
+        "java": "2115803344"
+      },
       "difficulty": "Easy",
       "folder": "0035-search-insert-position",
+      "latest_by_language": {
+        "java": "2115803344"
+      },
       "number": "35",
       "padded_number": "0035",
       "slug": "search-insert-position",
@@ -225,8 +267,14 @@
       ]
     },
     "0036-valid-sudoku": {
+      "best_by_language": {
+        "java": "2137705270"
+      },
       "difficulty": "Medium",
       "folder": "0036-valid-sudoku",
+      "latest_by_language": {
+        "java": "2137705270"
+      },
       "number": "36",
       "padded_number": "0036",
       "slug": "valid-sudoku",
@@ -254,8 +302,14 @@
       ]
     },
     "0042-trapping-rain-water": {
+      "best_by_language": {
+        "java": "2193142034"
+      },
       "difficulty": "Hard",
       "folder": "0042-trapping-rain-water",
+      "latest_by_language": {
+        "java": "2193142034"
+      },
       "number": "42",
       "padded_number": "0042",
       "slug": "trapping-rain-water",
@@ -297,8 +351,14 @@
       ]
     },
     "0053-maximum-subarray": {
+      "best_by_language": {
+        "java": "2192298968"
+      },
       "difficulty": "Medium",
       "folder": "0053-maximum-subarray",
+      "latest_by_language": {
+        "java": "2192298968"
+      },
       "number": "53",
       "padded_number": "0053",
       "slug": "maximum-subarray",
@@ -338,8 +398,14 @@
       ]
     },
     "0066-plus-one": {
+      "best_by_language": {
+        "java": "2116398546"
+      },
       "difficulty": "Easy",
       "folder": "0066-plus-one",
+      "latest_by_language": {
+        "java": "2116398546"
+      },
       "number": "66",
       "padded_number": "0066",
       "slug": "plus-one",
@@ -366,8 +432,14 @@
       ]
     },
     "0075-sort-colors": {
+      "best_by_language": {
+        "java": "2197678866"
+      },
       "difficulty": "Medium",
       "folder": "0075-sort-colors",
+      "latest_by_language": {
+        "java": "2197678866"
+      },
       "number": "75",
       "padded_number": "0075",
       "slug": "sort-colors",
@@ -397,8 +469,14 @@
       ]
     },
     "0121-best-time-to-buy-and-sell-stock": {
+      "best_by_language": {
+        "java": "2115121537"
+      },
       "difficulty": "Easy",
       "folder": "0121-best-time-to-buy-and-sell-stock",
+      "latest_by_language": {
+        "java": "2115121537"
+      },
       "number": "121",
       "padded_number": "0121",
       "slug": "best-time-to-buy-and-sell-stock",
@@ -425,8 +503,14 @@
       ]
     },
     "0125-valid-palindrome": {
+      "best_by_language": {
+        "java": "2129165611"
+      },
       "difficulty": "Easy",
       "folder": "0125-valid-palindrome",
+      "latest_by_language": {
+        "java": "2129165611"
+      },
       "number": "125",
       "padded_number": "0125",
       "slug": "valid-palindrome",
@@ -453,8 +537,14 @@
       ]
     },
     "0136-single-number": {
+      "best_by_language": {
+        "java": "2122622681"
+      },
       "difficulty": "Easy",
       "folder": "0136-single-number",
+      "latest_by_language": {
+        "java": "2122622681"
+      },
       "number": "136",
       "padded_number": "0136",
       "slug": "single-number",
@@ -481,8 +571,14 @@
       ]
     },
     "0152-maximum-product-subarray": {
+      "best_by_language": {
+        "java": "2194331120"
+      },
       "difficulty": "Medium",
       "folder": "0152-maximum-product-subarray",
+      "latest_by_language": {
+        "java": "2194331120"
+      },
       "number": "152",
       "padded_number": "0152",
       "slug": "maximum-product-subarray",
@@ -509,8 +605,14 @@
       ]
     },
     "0162-find-peak-element": {
+      "best_by_language": {
+        "java": "2197978198"
+      },
       "difficulty": "Medium",
       "folder": "0162-find-peak-element",
+      "latest_by_language": {
+        "java": "2197978198"
+      },
       "number": "162",
       "padded_number": "0162",
       "slug": "find-peak-element",
@@ -537,8 +639,14 @@
       ]
     },
     "0167-two-sum-ii-input-array-is-sorted": {
+      "best_by_language": {
+        "java": "2130319273"
+      },
       "difficulty": "Medium",
       "folder": "0167-two-sum-ii-input-array-is-sorted",
+      "latest_by_language": {
+        "java": "2130319273"
+      },
       "number": "167",
       "padded_number": "0167",
       "slug": "two-sum-ii-input-array-is-sorted",
@@ -566,8 +674,14 @@
       ]
     },
     "0169-majority-element": {
+      "best_by_language": {
+        "java": "2193113849"
+      },
       "difficulty": "Easy",
       "folder": "0169-majority-element",
+      "latest_by_language": {
+        "java": "2193115893"
+      },
       "number": "169",
       "padded_number": "0169",
       "slug": "majority-element",
@@ -658,8 +772,14 @@
       ]
     },
     "0190-reverse-bits": {
+      "best_by_language": {
+        "java": "2133496304"
+      },
       "difficulty": "Easy",
       "folder": "0190-reverse-bits",
+      "latest_by_language": {
+        "java": "2133496304"
+      },
       "number": "190",
       "padded_number": "0190",
       "slug": "reverse-bits",
@@ -686,8 +806,14 @@
       ]
     },
     "0191-number-of-1-bits": {
+      "best_by_language": {
+        "java": "2131452936"
+      },
       "difficulty": "Easy",
       "folder": "0191-number-of-1-bits",
+      "latest_by_language": {
+        "java": "2131452936"
+      },
       "number": "191",
       "padded_number": "0191",
       "slug": "number-of-1-bits",
@@ -714,8 +840,14 @@
       ]
     },
     "0217-contains-duplicate": {
+      "best_by_language": {
+        "java": "2118032730"
+      },
       "difficulty": "Easy",
       "folder": "0217-contains-duplicate",
+      "latest_by_language": {
+        "java": "2121548256"
+      },
       "number": "217",
       "padded_number": "0217",
       "slug": "contains-duplicate",
@@ -767,8 +899,14 @@
       ]
     },
     "0229-majority-element-ii": {
+      "best_by_language": {
+        "java": "2193125629"
+      },
       "difficulty": "Medium",
       "folder": "0229-majority-element-ii",
+      "latest_by_language": {
+        "java": "2193125629"
+      },
       "number": "229",
       "padded_number": "0229",
       "slug": "majority-element-ii",
@@ -810,8 +948,14 @@
       ]
     },
     "0242-valid-anagram": {
+      "best_by_language": {
+        "java": "2121584605"
+      },
       "difficulty": "Easy",
       "folder": "0242-valid-anagram",
+      "latest_by_language": {
+        "java": "2121584605"
+      },
       "number": "242",
       "padded_number": "0242",
       "slug": "valid-anagram",
@@ -839,8 +983,14 @@
       ]
     },
     "0258-add-digits": {
+      "best_by_language": {
+        "java": "2229247690"
+      },
       "difficulty": "Easy",
       "folder": "0258-add-digits",
+      "latest_by_language": {
+        "java": "2229247690"
+      },
       "number": "258",
       "padded_number": "0258",
       "slug": "add-digits",
@@ -868,8 +1018,14 @@
       ]
     },
     "0268-missing-number": {
+      "best_by_language": {
+        "java": "2118096507"
+      },
       "difficulty": "Easy",
       "folder": "0268-missing-number",
+      "latest_by_language": {
+        "java": "2118096507"
+      },
       "number": "268",
       "padded_number": "0268",
       "slug": "missing-number",
@@ -900,8 +1056,14 @@
       ]
     },
     "0344-reverse-string": {
+      "best_by_language": {
+        "java": "2116420391"
+      },
       "difficulty": "Easy",
       "folder": "0344-reverse-string",
+      "latest_by_language": {
+        "java": "2121748992"
+      },
       "number": "344",
       "padded_number": "0344",
       "slug": "reverse-string",
@@ -940,8 +1102,14 @@
       ]
     },
     "0371-sum-of-two-integers": {
+      "best_by_language": {
+        "java": "2117632387"
+      },
       "difficulty": "Medium",
       "folder": "0371-sum-of-two-integers",
+      "latest_by_language": {
+        "java": "2117632387"
+      },
       "number": "371",
       "padded_number": "0371",
       "slug": "sum-of-two-integers",
@@ -968,8 +1136,14 @@
       ]
     },
     "0387-first-unique-character-in-a-string": {
+      "best_by_language": {
+        "java": "2136611002"
+      },
       "difficulty": "Easy",
       "folder": "0387-first-unique-character-in-a-string",
+      "latest_by_language": {
+        "java": "2136611002"
+      },
       "number": "387",
       "padded_number": "0387",
       "slug": "first-unique-character-in-a-string",
@@ -998,8 +1172,14 @@
       ]
     },
     "0509-fibonacci-number": {
+      "best_by_language": {
+        "java": "2118802440"
+      },
       "difficulty": "Easy",
       "folder": "0509-fibonacci-number",
+      "latest_by_language": {
+        "java": "2118802440"
+      },
       "number": "509",
       "padded_number": "0509",
       "slug": "fibonacci-number",
@@ -1028,8 +1208,14 @@
       ]
     },
     "0704-binary-search": {
+      "best_by_language": {
+        "java": "2129225989"
+      },
       "difficulty": "Easy",
       "folder": "0704-binary-search",
+      "latest_by_language": {
+        "java": "2129225989"
+      },
       "number": "704",
       "padded_number": "0704",
       "slug": "binary-search",
@@ -1056,8 +1242,14 @@
       ]
     },
     "0709-to-lower-case": {
+      "best_by_language": {
+        "java": "2116485770"
+      },
       "difficulty": "Easy",
       "folder": "0709-to-lower-case",
+      "latest_by_language": {
+        "java": "2116485770"
+      },
       "number": "709",
       "padded_number": "0709",
       "slug": "to-lower-case",
@@ -1083,8 +1275,14 @@
       ]
     },
     "0875-koko-eating-bananas": {
+      "best_by_language": {
+        "java": "2129491654"
+      },
       "difficulty": "Medium",
       "folder": "0875-koko-eating-bananas",
+      "latest_by_language": {
+        "java": "2129491654"
+      },
       "number": "875",
       "padded_number": "0875",
       "slug": "koko-eating-bananas",
@@ -1111,8 +1309,14 @@
       ]
     },
     "0977-squares-of-a-sorted-array": {
+      "best_by_language": {
+        "java": "2116992863"
+      },
       "difficulty": "Easy",
       "folder": "0977-squares-of-a-sorted-array",
+      "latest_by_language": {
+        "java": "2116992863"
+      },
       "number": "977",
       "padded_number": "0977",
       "slug": "squares-of-a-sorted-array",
@@ -1140,8 +1344,14 @@
       ]
     },
     "1281-subtract-the-product-and-sum-of-digits-of-an-integer": {
+      "best_by_language": {
+        "java": "2118265043"
+      },
       "difficulty": "Easy",
       "folder": "1281-subtract-the-product-and-sum-of-digits-of-an-integer",
+      "latest_by_language": {
+        "java": "2118265043"
+      },
       "number": "1281",
       "padded_number": "1281",
       "slug": "subtract-the-product-and-sum-of-digits-of-an-integer",
@@ -1167,8 +1377,14 @@
       ]
     },
     "1491-average-salary-excluding-the-minimum-and-maximum-salary": {
+      "best_by_language": {
+        "java": "2119338666"
+      },
       "difficulty": "Easy",
       "folder": "1491-average-salary-excluding-the-minimum-and-maximum-salary",
+      "latest_by_language": {
+        "java": "2119338666"
+      },
       "number": "1491",
       "padded_number": "1491",
       "slug": "average-salary-excluding-the-minimum-and-maximum-salary",
@@ -1195,8 +1411,14 @@
       ]
     },
     "1550-three-consecutive-odds": {
+      "best_by_language": {
+        "java": "2117008369"
+      },
       "difficulty": "Easy",
       "folder": "1550-three-consecutive-odds",
+      "latest_by_language": {
+        "java": "2117008369"
+      },
       "number": "1550",
       "padded_number": "1550",
       "slug": "three-consecutive-odds",
@@ -1222,8 +1444,14 @@
       ]
     },
     "1822-sign-of-the-product-of-an-array": {
+      "best_by_language": {
+        "java": "2130351669"
+      },
       "difficulty": "Easy",
       "folder": "1822-sign-of-the-product-of-an-array",
+      "latest_by_language": {
+        "java": "2130351669"
+      },
       "number": "1822",
       "padded_number": "1822",
       "slug": "sign-of-the-product-of-an-array",
@@ -1250,8 +1478,14 @@
       ]
     },
     "1832-check-if-the-sentence-is-pangram": {
+      "best_by_language": {
+        "java": "2128649074"
+      },
       "difficulty": "Easy",
       "folder": "1832-check-if-the-sentence-is-pangram",
+      "latest_by_language": {
+        "java": "2128649074"
+      },
       "number": "1832",
       "padded_number": "1832",
       "slug": "check-if-the-sentence-is-pangram",
@@ -1278,8 +1512,14 @@
       ]
     },
     "1929-concatenation-of-array": {
+      "best_by_language": {
+        "java": "2121537067"
+      },
       "difficulty": "Easy",
       "folder": "1929-concatenation-of-array",
+      "latest_by_language": {
+        "java": "2121537067"
+      },
       "number": "1929",
       "padded_number": "1929",
       "slug": "concatenation-of-array",
@@ -1306,8 +1546,14 @@
       ]
     },
     "2520-count-the-digits-that-divide-a-number": {
+      "best_by_language": {
+        "java": "2130333675"
+      },
       "difficulty": "Easy",
       "folder": "2520-count-the-digits-that-divide-a-number",
+      "latest_by_language": {
+        "java": "2130333675"
+      },
       "number": "2520",
       "padded_number": "2520",
       "slug": "count-the-digits-that-divide-a-number",
@@ -1333,8 +1579,14 @@
       ]
     },
     "2535-difference-between-element-sum-and-digit-sum-of-an-array": {
+      "best_by_language": {
+        "java": "2118074920"
+      },
       "difficulty": "Easy",
       "folder": "2535-difference-between-element-sum-and-digit-sum-of-an-array",
+      "latest_by_language": {
+        "java": "2118074920"
+      },
       "number": "2535",
       "padded_number": "2535",
       "slug": "difference-between-element-sum-and-digit-sum-of-an-array",
@@ -1361,8 +1613,14 @@
       ]
     },
     "2652-sum-multiples": {
+      "best_by_language": {
+        "java": "2121073064"
+      },
       "difficulty": "Easy",
       "folder": "2652-sum-multiples",
+      "latest_by_language": {
+        "java": "2121073064"
+      },
       "number": "2652",
       "padded_number": "2652",
       "slug": "sum-multiples",
@@ -1388,8 +1646,14 @@
       ]
     },
     "3065-minimum-operations-to-exceed-threshold-value-i": {
+      "best_by_language": {
+        "java": "2115830793"
+      },
       "difficulty": "Easy",
       "folder": "3065-minimum-operations-to-exceed-threshold-value-i",
+      "latest_by_language": {
+        "java": "2115830793"
+      },
       "number": "3065",
       "padded_number": "3065",
       "slug": "minimum-operations-to-exceed-threshold-value-i",
@@ -1427,8 +1691,14 @@
       ]
     },
     "3232-find-if-digit-game-can-be-won": {
+      "best_by_language": {
+        "java": "2134763710"
+      },
       "difficulty": "Easy",
       "folder": "3232-find-if-digit-game-can-be-won",
+      "latest_by_language": {
+        "java": "2134765960"
+      },
       "number": "3232",
       "padded_number": "3232",
       "slug": "find-if-digit-game-can-be-won",
@@ -1479,8 +1749,14 @@
       ]
     },
     "3925-concatenate-array-with-reverse": {
+      "best_by_language": {
+        "java": "2115164317"
+      },
       "difficulty": "Easy",
       "folder": "3925-concatenate-array-with-reverse",
+      "latest_by_language": {
+        "java": "2115164317"
+      },
       "number": "3925",
       "padded_number": "3925",
       "slug": "concatenate-array-with-reverse",
@@ -1507,6 +1783,6 @@
       ]
     }
   },
-  "updated_at": "2027-01-01T06:16:55Z",
+  "updated_at": "2027-01-01T06:21:33Z",
   "version": 2
 }
